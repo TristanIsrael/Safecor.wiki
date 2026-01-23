@@ -1,25 +1,5 @@
 # Welcome to the PSEC wiki!
 
 ## Documentation
-- [Architecture](Architecture.md)
-- [Boot sequence](Boot-sequence.md)
-- [USB boot](Boot-usb.md)
-- [Build Alpine package (obsolete)](Build-alpine-packages.md)
-- [Capabilities](Capabilities.md)
-- [Debugging](Debugging.md)
-- [Design rules](Design-rules.md)
-- [Development](Development.md)
-- [Documentation generation](Documentation-generation.md)
-- [Graphical design](Graphical-design.md)
-- [Integration](Integration.md)
-- [Known problems](Known-problems.md)
-- [Logging](Logging.md)
-- [Protocol](Protocol.md)
-- [Provisioning](Provisioning.md)
-- [Python API](Python-api.md)
-- [Roles](Roles.md)
-- [Sensors](Sensors.md)
-- [Support infrastructure](Support-infrastructure.md)
-- [Test hardware](Tested-hardware.md)
-- [Topology](Topology.md)
-- [Update Alpine mirror (obsolete)](Update-alpine-mirror.md)
+
+This is the official documentation of PSEC
