@@ -1,6 +1,4 @@
-# Capabilities
-
-This document describes the capabilities of the PSEC core.
+This page describes the capabilities of the PSEC core.
 
 ## List of capabilities
 

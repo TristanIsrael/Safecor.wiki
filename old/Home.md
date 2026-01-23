@@ -9,7 +9,7 @@
 - [Debugging](debugging.md)
 - [Design rules](design-rules.md)
 - [Development](development.md)
-- [Documentation](documentation.md)
+- [Documentation generation](documentation-generation.md)
 - [Graphical design](graphical-design.md)
 - [Integration](integration.md)
 - [Known problems](known-problems.md)

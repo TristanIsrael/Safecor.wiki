@@ -1,6 +1,4 @@
-# Integration
-
-This document describes the integration process which leads to the creation of a product.
+This page describes the integration process which leads to the creation of a product.
 
 ## Glossary
 

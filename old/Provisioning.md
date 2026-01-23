@@ -1,6 +1,4 @@
-# Provisioning
-
-This document describes various methods to provision a device with a PSEC-based system.
+This page describes various methods to provision a device with a PSEC-based system.
 
 ## Manual
 

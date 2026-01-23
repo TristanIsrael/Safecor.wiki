@@ -1,8 +1,6 @@
-# Creating the Deployment Infrastructure
+*This page is not up-to-date*
 
-*This document is not up-to-date*
-
-This documentation explains how to implement the deployment infrastructure.
+This page explains how to implement the deployment infrastructure.
 
 ## Topologies
 

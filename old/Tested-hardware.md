@@ -1,6 +1,4 @@
-# Tested hardware
-
-This document describes tested hardware configurations.
+This page describes tested hardware configurations.
 
 ## Synthesis
 

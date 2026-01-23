@@ -1,6 +1,4 @@
-# Logging
-
-This document describes the logging strategy and the mechanisms implemented.
+This page describes the logging strategy and the mechanisms implemented.
 
 ## Features
 

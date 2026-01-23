@@ -1,6 +1,4 @@
-# Debugging
-
-This document explains how to debug a system running with PSEC.
+This page explains how to debug a system running with PSEC.
 
 ## Activate debugging
 

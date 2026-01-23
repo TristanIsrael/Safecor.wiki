@@ -1,6 +1,4 @@
-# Graphical design
-
-This document gives details about the graphical design of the project.
+This page gives details about the graphical design of the project.
 
 ## Font
 

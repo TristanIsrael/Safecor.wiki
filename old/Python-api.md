@@ -1,6 +1,4 @@
-# Python API
-
-This document describes how the Python API works.
+This page describes how the Python API works.
 
 *Work in progress*
 

@@ -1,6 +1,6 @@
-# Create or Update the Alpine Mirror
+**Obsolete**
 
-This documentation presents the implementation of the Alpine package repositories.
+This page presents the implementation of the Alpine package repositories.
 
 ## Prerequisites
 

@@ -1,6 +1,4 @@
-# Development of PSEC
-
-This document is intended to the developers of PSEC.
+This page is intended to the developers of PSEC.
 
 ## Requirements
 

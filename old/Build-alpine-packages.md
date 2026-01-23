@@ -1,6 +1,4 @@
-# Building Alpine Packages
-
-This document explains how to build or rebuild Alpine packages for your products.
+This page explains how to build or rebuild Alpine packages for your products.
 
 ## References
 

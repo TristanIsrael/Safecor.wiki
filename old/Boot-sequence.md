@@ -1,6 +1,4 @@
-# Boot sequence
-
-This document describes the boot sequence of a system built upon PSEC.
+This page describes the boot sequence of a system built upon PSEC.
 
 ## Provisioning
 

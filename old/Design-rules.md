@@ -1,6 +1,4 @@
-# Design rules
-
-This document presents the design rules and guidelines for all the features of PSEC.
+This page presents the design rules and guidelines for all the features of PSEC.
 
 The table below presents the rules guiding the design of the platform and their impact on operational
 maintenance (OCM), security maintenance (SCM), ease of integration of business components, and

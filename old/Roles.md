@@ -1,6 +1,4 @@
-# Roles
-
-This document describes the roles of people involved in the design and management of a product based on PSEC.
+This page describes the roles of people involved in the design and management of a product based on PSEC.
 
 | Role name | Description | Environement |
 |--|--|--|

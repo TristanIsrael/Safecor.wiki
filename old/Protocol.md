@@ -1,6 +1,4 @@
-# Protocol
- 
-This documents explains the MQTT topics and their respective payloads.
+This page explains the MQTT topics and their respective payloads.
  
 The chapter are presented by function.
  

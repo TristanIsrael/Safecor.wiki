@@ -1,6 +1,4 @@
-# Create a Bootable USB Drive
-
-This procedure describes the process of creating a bootable USB drive.
+This page describes the process of creating a bootable USB drive.
 
 ## Procedure
 

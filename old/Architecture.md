@@ -1,6 +1,4 @@
-# Product architecture
-
-This document describes the architecture of the security-oriented technical platform.
+This page describes the architecture of the security-oriented technical platform.
 
 ## Design rules
 

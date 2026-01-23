@@ -1,6 +1,4 @@
-# Topology
-
-This document describes the format of the topology file.
+This page describes the format of the topology file.
 
 This is a typical `topology.json`:
 ```

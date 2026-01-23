@@ -1,6 +1,4 @@
-# Sensors
-
-This document describes the sensor monitoring system.
+This page describes the sensor monitoring system.
 
 Most of the sensors are accessible thru USB and sometimes thru PCI. In all the cases the devices are captures in the Domain `sys-usb`.
 
