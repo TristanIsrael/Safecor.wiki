@@ -1,3 +1,5 @@
+**/!\ Obsolete /!\\**
+
 This page describes how the Python API works.
 
 *Work in progress*

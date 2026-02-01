@@ -1,6 +1,6 @@
 This page describes the process of creating a bootable USB drive.
 
-## Procedure
+## Manually create a bootable system
 
 - Download the official Alpine Standard ISO image ([Alpine Standard x86_64](`https://dl-cdn.alpinelinux.org/alpine/v3.21/releases/x86_64/alpine-standard-3.21.3-x86_64.iso`)).
 - Copy the ISO to a USB drive: `$ sudo dd if=alpine-standard-xxx.iso of=/dev/xxx bs=4m`
@@ -49,3 +49,8 @@ EOF
 - Format the drive: `# mkdosfs -F32 /dev/sdx1`
 - Identify the installation USB disk with `lsblk` (probably `/dev/sdb`)
 - Make it bootable with Alpine: `# setup-bootable -vUfs /media/sda /dev/sdx1`, first check whether the ISO image is mounted on `/media/usb` or `/media/sdb` (for example).
+
+## Create an ISO image of a system
+
+- See [Boot-from-ISO.md](Boot-from-ISO.md) for the ISO creation.
+- Copy the ISO on the USB key : `$ sudo dd if=image.iso of=/dev/sdX bs=4M [status=progress oflag=sync]`

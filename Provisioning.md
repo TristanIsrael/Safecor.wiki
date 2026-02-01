@@ -41,3 +41,22 @@ Manual provisioning consists of going through an installation process step-by-st
   - Start the Xen service with `# rc-service xenstored start`
 
 9 - Install the product following the provided documentation.
+
+## Automatic
+
+This procedure helps creating an ISO image with an application embedded. This is the official process of creating a bootable product ISO that can be booted as an ISO or as an USB drive.
+
+The following example is based on `PSEC Diagnostic app`.
+
+Procedure:
+
+- Prepare an Alpine development machine (see [Development.md](Development.md)).
+- Provision the public and private keys of the product's repository.
+- Clone `aports` from gitlab : `$ git clone --depth=1 https://gitlab.alpinelinux.org/alpine/aports.git`.
+- Copy the files `genapkovl-diag.sh` and `mkimg.diag.sh` in `aports/scripts`.
+- Make these scripts executable (`chmod +x`)
+- Enter the scripts dir : `$ cd aports/scripts`
+- Run mkimage : `$ TMPDIR=~/tmp ./mkimage.sh --tag v3.22 --outdir ~/iso --arch x86_64 --repository https://www.alefbet.net/github/psec --repository http://dl-cdn.alpinelinux.org/alpine/v3.21/main --repository http://dl-cdn.alpinelinux.org/alpine/v3.21/community --profile diag --hostkeys --workdir ~/tmp`
+- At the end, the ISO image will be created in `~/iso`.
+
+The ISO image can be burnt on a DVD-ROM or copied on a USB key.

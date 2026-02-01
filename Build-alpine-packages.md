@@ -1,3 +1,5 @@
+**/!\ Obsolete /!\\**
+
 This page explains how to build or rebuild Alpine packages for your products.
 
 ## References

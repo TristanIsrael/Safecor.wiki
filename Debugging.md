@@ -1,6 +1,6 @@
 This page explains how to debug a system running with PSEC.
 
-## Activate debugging
+## Enable debugging
 
 In order to activate the debugging facilities, the file `/etc/default/grub` must be modified.
 Add the sequence `DEBUG=ON` (with a space before if needed) at the end of the line `GRUB_CMDLINE_LINUX_DEFAULT`.
