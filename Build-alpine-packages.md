@@ -37,7 +37,7 @@ Always use `rsync` instead of `scp` when copying Alpine packages to the build VM
 - Clone the Panoptiscan repository:  
   `$ cd ; git clone <repository_url>`
 - Navigate to the build folder:  
-  `$ cd ~/PSEC/setup/packages/`
+  `$ cd ~/Safecor/setup/packages/`
 - Choose a package directory:  
   `$ cd <package_name>`
 - Start the build process:  

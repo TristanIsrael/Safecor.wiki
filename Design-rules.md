@@ -1,4 +1,4 @@
-This page presents the design rules and guidelines for all the features of PSEC.
+This page presents the design rules and guidelines for all the features of Safecor.
 
 The table below presents the rules guiding the design of the platform and their impact on operational
 maintenance (OCM), security maintenance (SCM), ease of integration of business components, and
@@ -98,14 +98,14 @@ software packages will be used by the system, with a dependency system that allo
 components of the platform to be used.
 
 The available platform packages are:
-- `psec-core` - this package is essential.
-- `psec-lib` - this package allows installing the API into a system component. It is optional.
-- `psec-gui-base` - this package initializes the graphical environment for displaying the GUI in a
+- `safecor-core` - this package is essential.
+- `safecor-lib` - this package allows installing the API into a system component. It is optional.
+- `safecor-gui-base` - this package initializes the graphical environment for displaying the GUI in a
 system component. It is optional.
-- `psec-sys-gui` - this package initializes access to the system’s graphics card. It will not be installed
+- `safecor-sys-gui` - this package initializes access to the system’s graphics card. It will not be installed
 if the product does not include a graphical interface.
-- `psec-sys-usb` - this package enables the use of USB peripherals on the hardware. It will not be
+- `safecor-sys-usb` - this package enables the use of USB peripherals on the hardware. It will not be
 installed if the product does not enable USB functionality.
-- `psec-container-debian` - this package installs an LXC container with a Debian Linux system to
+- `safecor-container-debian` - this package installs an LXC container with a Debian Linux system to
 run programs that are incompatible with Alpine Linux or require glibc. This package is meant to
 be installed into a Virtual Machine and ran in memory.

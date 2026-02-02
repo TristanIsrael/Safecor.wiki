@@ -2,11 +2,11 @@ This page describes the architecture of the security-oriented technical platform
 
 ## Design rules
 
-The architecture of PSEC is made in respect of the [design rules](design-rules.md).
+The architecture of Safecor is made in respect of the [design rules](design-rules.md).
 
 ## Overview of the product architecture
 
-![Overview of the product architecture](images/psec-architecture-overview.png)
+![Overview of the product architecture](images/safecor-architecture-overview.png)
 
 A product is composed of one ore more domains with their own application module. The modules should be designed according to their level of trust. All modules using external data (communicating with USB drives or the network for example) should be considered as not trustable and should be separated from modules which only manipulate commands and user interfaces.
 
@@ -16,7 +16,7 @@ A Domain is a volatile virtual machine created on startup. The virtual machine i
 
 ## Detailed architecture
 
-![Detailed architecture](images/psec-architecture-detailed.png)
+![Detailed architecture](images/safecor-architecture-detailed.png)
 
 In the `sys-gui` domain, the graphical user interface application has access to an X server whose display is rendered on a virtual graphics card provided by `QEMU` in the Dom0. The display of `QEMU` is then made in a GTK borderless window in an X server running on the real graphics card.
 
@@ -37,7 +37,7 @@ The platform includes the following virtual machines:
 This section provides technical details about `Domain 0`.
 
 Installed packages:
-- python (`psec-core`)
+- python (`safecor-core`)
 
 ### sys-usb
 

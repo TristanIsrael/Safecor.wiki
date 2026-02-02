@@ -1,10 +1,10 @@
-This page is intended to the developers of PSEC.
+This page is intended to the developers of Safecor.
 
 ## Requirements
 
 This section describes the requirements for building a development computer.
 
-- PSEC uses `python 3` for the core services and scripts.
+- Safecor uses `python 3` for the core services and scripts.
 - An [Alpine build environment](https://wiki.alpinelinux.org/wiki/Setting_up_the_build_environment_on_HDD) must be prepared.
 
 ## Build the packages
@@ -14,11 +14,11 @@ The steps for building the packages are:
 - Enter each source folder in the `setup` directory.
 - Run `abuild checksum && abuild -r`.
 
-The packages will be available in the folder `~/packages/psec/<arch>`.
+The packages will be available in the folder `~/packages/safecor/<arch>`.
 
-## psec-alpine-iso
+## safecor-alpine-iso
 
-This package creates a modified ISO for the HVM DomU in a system running PSEC. It is a dependency for `psec-core`. 
+This package creates a modified ISO for the HVM DomU in a system running Safecor. It is a dependency for `safecor-core`. 
 
 It compiles the Linux kernel and adds modules needed in `sys-usb` and `sys-gui`, then it creates the ISO image used when booting the DomU.
 
@@ -28,7 +28,7 @@ It compiles the Linux kernel and adds modules needed in `sys-usb` and `sys-gui`,
 
 In the case you want to add a module or make tests with or without some modules you have to:
 - Make a first complete build and keep all the data (`abuild -K`)
-- Enter in the `src/psec-alpine-virt-x.xx/aports/main/linux-lts`
+- Enter in the `src/safecor-alpine-virt-x.xx/aports/main/linux-lts`
 - Edit the file `virt.x86_64.config` file
 - Enter in the directory `src/linux-x.xx`
 - Execute `$ cp ../virt.x86-64.config .config`

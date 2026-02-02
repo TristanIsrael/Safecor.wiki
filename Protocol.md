@@ -429,7 +429,7 @@ Response payload:
 ```
 
 Response fields:
-- `core` (dict): Gives information on the PSEC core.
+- `core` (dict): Gives information on the Safecor core.
 - `system` (dict): Gives information on the operating system and the machine hardware.
  
 ### Clear sys-usb commands queue

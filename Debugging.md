@@ -1,4 +1,4 @@
-This page explains how to debug a system running with PSEC.
+This page explains how to debug a system running with Safecor.
 
 ## Enable debugging
 
@@ -37,9 +37,9 @@ $ mosquitto_sub --unix /var/run/mqtt_msg_local.sock -t '#' --pretty -v
 
 ## Debug messages
 
-PSEC provides scripts for messages debugging:
-- `/usr/lib/psec/bin/show-messages.sh` connects to the MQTT broker and displays all the messages with their payload.
-- `/usr/lib/psec/bin/show-logs.sh` connects to the MQTT broker and displays all the logging messages (and only them).
+Safecor provides scripts for messages debugging:
+- `/usr/lib/safecor/bin/show-messages.sh` connects to the MQTT broker and displays all the messages with their payload.
+- `/usr/lib/safecor/bin/show-logs.sh` connects to the MQTT broker and displays all the logging messages (and only them).
 
 ## Log files
 
@@ -47,7 +47,7 @@ When in debug mode the following log files are created:
 
 | Location | Description |
 |--|--|
-| /var/log/psec/messages.log | This log contains all MQTT messages. |
+| /var/log/safecor/messages.log | This log contains all MQTT messages. |
 
 ## Verify whether debug is activated
 

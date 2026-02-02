@@ -8,12 +8,12 @@ Different topologies can be implemented depending on whether you rely on Interne
 
 ### Using Internet 
 
-If you will be using Internet to provide Alpine and PSEC mirrors you will only need to host you own products packages on standard HTTP server. 
+If you will be using Internet to provide Alpine and Safecor mirrors you will only need to host you own products packages on standard HTTP server. 
 
 ### Using local mirror
 
 If your systems are offline with no access to Internet, *or* if you want to implement local mirrors for better performance, you will have to provide a standard HTTP
-server for Alpine and PSEC packages, and for your own packages.
+server for Alpine and Safecor packages, and for your own packages.
 
 ### Using network boot
 

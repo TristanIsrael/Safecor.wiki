@@ -1,4 +1,4 @@
-This page describes the roles of people involved in the design and management of a product based on PSEC.
+This page describes the roles of people involved in the design and management of a product based on Safecor.
 
 | Role name | Description | Environement |
 |--|--|--|

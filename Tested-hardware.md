@@ -195,7 +195,7 @@ Procedure:
 - Flash kernel and initramfs `$ pmbootstrap flasher flash_kernel`
 - Erase DTBO and reboot `$ fastboot erase dtbo reboot`
 
-## Install PSEC 
+## Install Safecor 
 
 *Before booting, connect a USB OTG adapter and a keyboard*
 

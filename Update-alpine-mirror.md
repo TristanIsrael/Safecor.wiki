@@ -1,4 +1,4 @@
-This page explains how to maintain a local PSEC and Alpine repository.
+This page explains how to maintain a local Safecor and Alpine repository.
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ You must have a correctly set and secured web server and the ability to run shel
 - On the web server, create the following directories:
 ```
     <web root>/alpine
-    <web root>/psec
+    <web root>/safecor
 ```
 
 - In a working directory different from the web root, download the scripts located at setup/scripts
@@ -21,10 +21,10 @@ You must have a correctly set and secured web server and the ability to run shel
 
 After the download is finished, the local repository path will contain a mirror of the official Alpine repository for the architecture and the version chosen.
 
-## Update PSEC repository
+## Update Safecor repository
 
 - Enter the working directory
-- Run the script `$ ./sync_psec_repository.sh <web root>/psec`
+- Run the script `$ ./sync_safecor_repository.sh <web root>/safecor`
 
 After the download is finished, the local repository path will contain a mirror of the official Alpine repository for the architecture and the version chosen.
 

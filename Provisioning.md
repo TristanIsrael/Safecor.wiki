@@ -1,4 +1,4 @@
-This page describes various methods to provision a device with a PSEC-based system.
+This page describes various methods to provision a device with a Safecor-based system.
 
 ## Manual
 
@@ -19,12 +19,12 @@ Manual provisioning consists of going through an installation process step-by-st
 
 5 - Add binary repositories  
   - Type `$ su - root` and enter the password defined during the installation.  
-  - Run `# vi /etc/apk/repositories` and add the `community` repository, the `PSEC` repository, and any product-specific repositories.  
+  - Run `# vi /etc/apk/repositories` and add the `community` repository, the `Safecor` repository, and any product-specific repositories.  
   - Save and exit with `:wq`.
   - Run `# apk update`
 
 6 - Add PGP keys  
-  - Run `# cd /etc/apk/keys` then `# wget [PSEC repository URL]/psec.rsa.pub`, and repeat the process for other product-specific repositories.  
+  - Run `# cd /etc/apk/keys` then `# wget [Safecor repository URL]/safecor.rsa.pub`, and repeat the process for other product-specific repositories.  
   - Run `# apk update`.
 
 7 - (Optional, only in development phase) Allow the `admin` user to execute root commands  
@@ -46,7 +46,7 @@ Manual provisioning consists of going through an installation process step-by-st
 
 This procedure helps creating an ISO image with an application embedded. This is the official process of creating a bootable product ISO that can be booted as an ISO or as an USB drive.
 
-The following example is based on `PSEC Diagnostic app`.
+The following example is based on `Safecor Diagnostic app`.
 
 Procedure:
 
@@ -56,7 +56,7 @@ Procedure:
 - Copy the files `genapkovl-diag.sh` and `mkimg.diag.sh` in `aports/scripts`.
 - Make these scripts executable (`chmod +x`)
 - Enter the scripts dir : `$ cd aports/scripts`
-- Run mkimage : `$ TMPDIR=~/tmp ./mkimage.sh --tag v3.22 --outdir ~/iso --arch x86_64 --repository https://www.alefbet.net/github/psec --repository http://dl-cdn.alpinelinux.org/alpine/v3.21/main --repository http://dl-cdn.alpinelinux.org/alpine/v3.21/community --profile diag --hostkeys --workdir ~/tmp`
+- Run mkimage : `$ TMPDIR=~/tmp ./mkimage.sh --tag v3.22 --outdir ~/iso --arch x86_64 --repository https://www.alefbet.net/github/safecor --repository http://dl-cdn.alpinelinux.org/alpine/v3.21/main --repository http://dl-cdn.alpinelinux.org/alpine/v3.21/community --profile diag --hostkeys --workdir ~/tmp`
 - At the end, the ISO image will be created in `~/iso`.
 
 The ISO image can be burnt on a DVD-ROM or copied on a USB key.

@@ -11,13 +11,13 @@ This page describes the integration process which leads to the creation of a pro
 ## Topology and security mechanisms
 
 The first this to understand is the topology and the security mechanisms. Security mainly relies on **isolation** of the functions inside the system.
-This, accessing (read and copy) of external drives connected on USB is handled by a specific virtual machine called a Driver Domain (DomD). In PSEC this DomD is named `sys-usb`.
+This, accessing (read and copy) of external drives connected on USB is handled by a specific virtual machine called a Driver Domain (DomD). In Safecor this DomD is named `sys-usb`.
 
-Designing a product upon PSEC is mainly a matter of urbanization of the functions. When dealing with machine resources you will call PSEC core functions. When dealing with user interactions and other business functions you will build your own virtual machines.
+Designing a product upon Safecor is mainly a matter of urbanization of the functions. When dealing with machine resources you will call Safecor core functions. When dealing with user interactions and other business functions you will build your own virtual machines.
 
 ### Defining the topology
 
-The topology can be defined in a file located at `/etc/psec/topology.json`. The DomD are fixed, you can only modify some settings. In this file you will be able to set your own domains and the Alpine package which will be deployed inside.
+The topology can be defined in a file located at `/etc/safecor/topology.json`. The DomD are fixed, you can only modify some settings. In this file you will be able to set your own domains and the Alpine package which will be deployed inside.
 
 We strongly *encourage* to urbanize the system with this rule in mind : *One function per domain*.
 
@@ -41,29 +41,29 @@ The main package of the product is in charge of:
 
 **APKBUILD**
 
-The `depends` parameter file **must** contain `psec-core`.
+The `depends` parameter file **must** contain `safecor-core`.
 
 **Post install**
 
-The post install script of the package must call the script `/usr/lib/psec/bin/post-install.sh`. This will create the virtual machines, create the local repository, start the core services and make the system ready, including the GUI.
+The post install script of the package must call the script `/usr/lib/safecor/bin/post-install.sh`. This will create the virtual machines, create the local repository, start the core services and make the system ready, including the GUI.
 
 ### GUI package
 
 The GUI must be provided into 2 packages :
 - One package in charge of creating the Domain.
 - One package in charge of deploying the GUI into the Domain.
-  - The package **must** depend on `psec-gui-base`.
+  - The package **must** depend on `safecor-gui-base`.
 
 ### Data sources
 
 The system needs to download dependencies (packages, configuration) on different sources.
 
-The file `/etc/psec/constants.sh` defines the default sources :
+The file `/etc/safecor/constants.sh` defines the default sources :
 
 | Constant | Default value | Description |
 |--|--|--|
 | ALPINE_VERSION | `3.20` | Defines the Alpine version to use with the product. The URL of the packages repository depends on this constant|
-| PSEC_PUBLIC_REPOSITORY | `https://alefbet.net/wp-content/uploads/repositories/PSEC` | Defines the place where the PSEC packages are stored. Can be a local server. |
+| Safecor_PUBLIC_REPOSITORY | `https://alefbet.net/wp-content/uploads/repositories/Safecor` | Defines the place where the Safecor packages are stored. Can be a local server. |
 | ALPINE_PUBLIC_ROOT | `http://dl-cdn.alpinelinux.org/alpine` | Defines the URL of the official Alpine mirror used to download Alpine packages |
 
 You can override these parameters to match your needs. 
@@ -78,7 +78,7 @@ The color for the background can be defined in the file `topology.json` in the f
 
 ## Compatibiliy with the hardware
 
-PSEC provides a versatile environment compatible with different hardware (PC, tablets). Perhaps you will need to deploy the system on a new hardware or a hardware with which PSEC is not yet compatible.
+Safecor provides a versatile environment compatible with different hardware (PC, tablets). Perhaps you will need to deploy the system on a new hardware or a hardware with which Safecor is not yet compatible.
 
 This section provides information on the integration process on a new hardware.
 

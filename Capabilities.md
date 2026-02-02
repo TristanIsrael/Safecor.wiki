@@ -1,8 +1,8 @@
-This page describes the capabilities of the PSEC core.
+This page describes the capabilities of the Safecor core.
 
 ## List of capabilities
 
-The PSEC core offers the following capabilities:
+The Safecor core offers the following capabilities:
 
 - [Messaging](#messaging) (since v1.0)
 - [Logging](#logging) (since v1.0)
