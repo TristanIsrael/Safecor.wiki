@@ -5,7 +5,7 @@ This page describes the integration process which leads to the creation of a pro
 | Term | Meaning |
 |--|--|
 | Dom0 | The Domain0 is the virtual machine in charge of the orchestration of other VMs and the communication capabilities |
-| Domain | A domain is a virtual machine hosted by Xen hypervisor |
+| Domain or DomU | A domain is a virtual machine hosted by the Xen hypervisor |
 | DomD or Domain Driver | A DomD is a specialized domain dedicated to managind a specific hardward resource (GPU, USB, etc) |
 
 ## Topology and security mechanisms
@@ -67,6 +67,14 @@ The file `/etc/psec/constants.sh` defines the default sources :
 | ALPINE_PUBLIC_ROOT | `http://dl-cdn.alpinelinux.org/alpine` | Defines the URL of the official Alpine mirror used to download Alpine packages |
 
 You can override these parameters to match your needs. 
+
+### Splash screen
+
+A splash screen is automatically shown during the boot. By default, the splash screen is Safecor's but it can be easily replaced by the product's splash screen by providing a `png` image in `/boot/splash.pnh`.
+
+The splash screen will be automatically created by Safecor during the boot from scratch by creating a full screen image with a filled background, then the image provided will be added as a layer in the center.
+
+The color for the background can be defined in the file `topology.json` in the field `product.splash_bgcolor` as an rgb hex string (for example `#1ca9f7`).
 
 ## Compatibiliy with the hardware
 

@@ -36,6 +36,10 @@ This is a typical `topology.json`:
                 "vcpu_group": "my_group"
             }
         ]
+    },
+    "product": {
+        "name": "Safecor",
+        "splash_bgcolor": "#1ca9f7"
     }
 
 }
