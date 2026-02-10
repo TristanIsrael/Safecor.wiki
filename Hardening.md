@@ -1,4 +1,4 @@
-# PSEC hardening
+# Safecor hardening
 
 This document is related to the hardening.
 
