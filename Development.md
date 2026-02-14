@@ -49,3 +49,11 @@ Another way to test is to copy the modules directly from the build system to the
 - Install the modules in a temporary folder : `$ make INSTALL_MOD_PATH=/tmp/modules modules_install`
 - Module will be in `/tmp/lib/modules/6.x.x-virt` they can be copied to the target.
 - On the target system, execute `# depmod -a` before using the new modules.
+
+## Miscellaneous
+
+Different aspects of the development and integration of Safecor.
+
+### Splash screen
+
+In Alpine Linux, a splash screen is automatically shown when a file named `fbsplash[0-9].ppm` is present on the root of a device mounted in `/media`, which includes the initramfs. An additional `fbsplash[0-9].cff` can be provided to configure the image aspect (see [fbsplash busybox](https://github.com/brgl/busybox/blob/master/miscutils/fbsplash.c)).
