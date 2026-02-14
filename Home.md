@@ -30,3 +30,40 @@ Currently the system only handles **x86 64bit** architecture. **ARM64** architec
 ## Prerequisites
 
 See the [prerequisites](Prerequisistes.md) page for the technical prerequisites.
+
+## Want to use it?
+
+You should have a look at the [licensing model](Licence.md).
+
+If you want to use Safecor for your products, please have look at these pages:
+- [Capabilities](Capabilities.md)
+- [Debugging](Debugging.md)
+- [Diagnostics.md](Diagnostics.md)
+- [Integration](Integration.md)
+- [Logging](Logging.md)
+- [Packages](Packages.md)
+- [Prerequisites](Prerequisites.md)
+- [Protocol](Protocol.md)
+- [Provisioning](Provisioning.md)
+- [Python API](Python-api.md)
+- [Roles](Roles.md)
+- [Sensors](Sensors.md)
+- [Support infrastructure](Support-infrastructure.md)
+- [Test hardware](Tested-hardware.md)
+- [Topology](Topology.md)
+- [Update Alpine mirror](Update-alpine-mirror.md)
+
+## Want to contribute?
+
+If you to contribute, please look at the documentations:
+- [Architecture](Architecture.md)
+- [Build Alpine packages](Build-alpine-packages.md)
+- [Debugging](Debugging.md)
+- [Design rules](Design-rules.md)
+- [Development](Development.md)
+- [Documentation generation](Documentation-generation.md)
+- [Graphical design](Graphical-design.md)
+- [Hardening](Hardening.md)
+- [Python API documentation on Github Pages](https://tristanisrael.github.io/Safecor)
+- [Protocol](Protocol.md)
+- [Roles](Roles.md)
