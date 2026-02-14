@@ -61,3 +61,32 @@ rm -rf ~/tmp
 ```
 
 The ISO file will be available in the folder ~/iso
+
+## Application integration
+
+To autostart the application at the enf of the operational system boot you should consider integrate it in the OpenRC `inittab` configuration file:
+
+```
+# /etc/inittab
+
+::sysinit:/sbin/openrc sysinit
+::sysinit:/sbin/openrc boot
+::wait:/sbin/openrc default
+
+# Stuff to do for the 3-finger salute
+::ctrlaltdel:/sbin/reboot
+
+# Stuff to do before rebooting
+::shutdown:/sbin/openrc shutdown
+
+# Third-party application integration
+::once:/bin/sh -c 'your application start command'
+```
+
+This way, the app will be started as soon as the system has finished booting.
+
+*Please notice that in our example we removed the consoles so no user can connect to the system to use a shell.*
+
+## App example
+
+An example of an application provided as an ISO is the [Diagnostic app](Diagnostics.md).
