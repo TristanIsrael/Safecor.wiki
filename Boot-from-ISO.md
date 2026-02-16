@@ -25,6 +25,8 @@ You can define the following variables:
 
 If you want a splash screen you must provide a file named `splash.png` or `splash.ppm` in the same directory of your `mkimg` script.
 
+**Safecor mkimg script provides a default splash screen "Built on Safecor".**
+
 **The image must be available in the script folder when `mkimage.sh` is ran**.
 
 Unless you know the exact dimensions of the screen that will be used, you should consider providing an image that match the following rules:
