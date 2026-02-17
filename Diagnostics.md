@@ -10,16 +10,17 @@ The screen is divided into categories:
 - Hardware specificifations. It shows the information about the hardware and virtualization capabilities.
 - Security capabilities. It shows the information about the security elements that enable a good isolation of the components of the system.
 
-### Interpretation of the capabilities
+### Minimum capabilities
 
-The minimum hardware capabilities needed are:
-- VT-x: OK
-- CPU Cores: 2
-- RAM: 256 MB for a very small system, 4 GB for a regular system
+The minimum hardware capabilities needed to run a Safecor based product are:
 
-The minimum security capabilities needed are:
-- IOMMU: OK. This enables a good isolation of the peripherals.
-- HVM Support: OK. This enables a good isolation of the system components.
+| Capability / Specification | Minimum value | Comment |
+|--|--|--|
+| VT-x | OK | |
+| CPU Cores | 2 | |
+| RAM | 1 GB | 4 GB for a large system |
+| IOMMU | OK | This enables a good isolation of the peripherals |
+| HVM Support | OK | This enables a good isolation of the system components |
 
 ## Kernel arguments
 
