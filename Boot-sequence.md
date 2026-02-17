@@ -13,15 +13,17 @@ The provisioning of the system is not described here, please look at [this docum
 - Initial RAM FS is loaded
 - XEN kernel is executed
 - Linux kernel is executed
+- Initramfs is loaded and init is started
+  - Kernel modules are loaded for framebuffer, disks, etc
+  - Safecor's splash screen is shown
 - Root filesystem is mounted
-- OpenRC is started
+- OpenRC is started  
   - Runlevel sysinit is executed
-    - Hardware drivers are loaded
-    - ...
-    - Splash screen is shown
-    - ...
+    - Hardware drivers are loaded    
   - Runlevel boot is executed
-    - ...
+    - System configuration is done
+  - Runlevel default is executed
+    - Services are started
 - Safecor initialization sequence is started
   - Depending on the [provisioning type](provisioning.md), Alpine packages may be *downloaded* from the public repository, including Safecor and specific application packages, into the local repository
   - Also depending on the provisioning type, Alpine ISO image may be *downloaded*

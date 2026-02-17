@@ -21,19 +21,25 @@ You can define the following variables:
 
 **The variables `kernel_cmdline`, `apks` and `boot_addons` must preserve their current value when overloaded. For example: `apks="$apks my_apk"`**
 
-### Optional splash screen
+Here is an example of mkimg script:
+```
+profile_diag() {
+    profile_safecor
 
-If you want a splash screen you must provide a file named `splash.png` or `splash.ppm` in the same directory of your `mkimg` script.
+    profile_abbrev="diag"
+    title="Safecor Diag"
+    desc="Diagnostic app for Safecor"
+    kernel_cmdline="$kernel_cmdline autodetect_serial=no"
+    apks="$apks safecor-diag"
+    apkovl="genapkovl-diag.sh"
+    hostname="safecor-diag"
+    boot_addons=""   
+}
+```
 
-**Safecor mkimg script provides a default splash screen "Built on Safecor".**
+### Splash screen
 
-**The image must be available in the script folder when `mkimage.sh` is ran**.
-
-Unless you know the exact dimensions of the screen that will be used, you should consider providing an image that match the following rules:
-- black background
-- cropped and ajusted to the content
-
-The image will be showed centered in the screen.
+Safecor's `mkimg` script provides a default splash screen "Built on Safecor". You can provide an additional splash that will be shown later during the boot process. See [Integration](Integration.md#splash-screen) for more details.
 
 ## Create an overlay script
 

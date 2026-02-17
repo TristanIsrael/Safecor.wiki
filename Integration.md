@@ -70,7 +70,7 @@ You can override these parameters to match your needs.
 
 ### Splash screen
 
-A splash screen is automatically shown during the boot. By default, the splash screen is Safecor's but it can be easily replaced by the product's splash screen by providing a `png` image in `/boot/splash.pnh`.
+A splash screen is automatically shown during the boot. By default, the splash screen is Safecor's but it can be easily replaced by the product's splash screen by providing a `png` image in `/boot/splash.png`.
 
 The splash screen will be automatically created by Safecor during the boot from scratch by creating a full screen image with a filled background, then the image provided will be added as a layer in the center.
 
