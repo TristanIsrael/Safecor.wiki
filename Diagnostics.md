@@ -35,3 +35,9 @@ Some options can be enabled or disabled by providing parameters on the kernel co
 ## Boot process
 
 During the boot no message will appear from the Linux kernel. There will be no TTY console unless `serial-debug` is enabled on the kernel command line.
+
+## Integration
+
+The debug console and the GUI are integrated in a different way:
+- The debug console is started as an `openrc initd script` ([debug.initd](https://github.com/TristanIsrael/Safecor/blob/main/setup/packages/safecor/safecor-diag/debug.initd)).
+- The GUI is started from inittab. It is ran once and when the app quits, the system automatically halts.
