@@ -25,7 +25,11 @@ Response payload :
  
 Response fields:
 - `disks` (list): The list of disk names as strings.
+
+NOTE: A disk may contain multiple partition. Each one will be considered as a disk.
  
+--------
+
 ### List files of a disk
  
 *Requests the list of files contained in a disk.*
@@ -72,6 +76,50 @@ Response fields:
   - `name` (str): The file (or folder) name.
   - `size` (int): The size in bytes. *For a folder, this field is absent.*
  
+--------
+
+### Mount a virtual disk
+
+*Try to mount a .iso, .vmdk, etc as a new disk. If the mount is successful, a disk state
+notification will be sent*
+
+Request topic: `system/disk/mount_file/request`
+
+Request payload:
+```
+{
+    "disk": "disk1",
+    "filepath: "/my/folder/the_image.iso"
+}
+```
+
+Request fields:
+- `disk` (str): The disk the file belongs to.
+- `filepath` (str): The complete path of the file to mount
+
+NOTE: The file will be mounted read-only, it is not possible to modify it.
+
+--------
+
+### Unmount a virtual disk
+
+*Unmount a disk that has been previously mounted. If the unmount is successful, a disk state
+notification will be sent*
+
+Request topic: `system/disk/unmount/request`
+
+Request payload:
+```
+{
+    "disk": "my_disk.iso"
+}
+```
+
+Request fields:
+- `disk` (str): The disk name.
+
+--------
+
 ### Copy a file in the repository
  
 *Copy a file from an external storage to the local repository of the system*.
@@ -87,11 +135,13 @@ Request payload:
 ```
  
 Request fields:
-- `disk` (str) : The disk the file belongs to.
-- `filepath` (str) : The complete path of the file.
+- `disk` (str): The disk the file belongs to.
+- `filepath` (str): The complete path of the file.
  
 Response topic: *See New file notification*
  
+--------
+
 ### Delete a file
  
 *Delete a file from a disk, including the repository*
@@ -109,7 +159,9 @@ Request payload:
 Request fields:
 - `disk` (str) : The disk the file belongs to.
 - `filepath` (str) : The complete path of the file.
- 
+
+--------
+
 ### Calculate a file fingerprint
  
 *Calculates the unique fingerprint of a file. The current algorihm is MD5.*
@@ -144,6 +196,8 @@ Response fields:
 - `filepath` (str) : The complete path of the file.
 - `footprint` (str) : The footprint of the file as an MD5 hash.
  
+--------
+
 ### Create a new file
  
 *Create a new file on a disk, including the repository*.
@@ -192,7 +246,9 @@ Response payload:
 Response fields:
 - `state` (str): *accepted* if the system accepted the shutdown or *refused* if the system rejected the shutdown.
 - `reason` (str): If the system refused to shut down, this field contains the reason.
- 
+
+--------
+
 ### Restart a Domain
  
 *Ask the restart of a Domain*.
@@ -242,30 +298,40 @@ Fields:
 - `datetime` (str): The date and time when the event occured.
 - `description` (str): A literal description of the event.
  
+--------
+
 ### Add an information log
  
 Topic: `system/events/info`
  
 *See Add a debug log*.
  
+--------
+
 ### Add a warning log
  
 Topic: `system/events/warning`
  
 *See Add a debug log*.
  
+--------
+
 ### Add an error log
  
 Topic: `system/events/error`
  
 *See Add a debug log*.
- 
+
+--------
+
 ### Add a critical log
  
 Topic: `system/events/critical`
  
 *See Add a debug log*.
- 
+
+--------
+
 ### Set the log level
  
 *Define the log level under which the events will be ignored*.
@@ -281,7 +347,9 @@ Payload:
 
 Fields:
 - `level` (str): The level of log under which events are not recorded (see python logging).
- 
+
+--------
+
 ### Save the log into a file
  
 *Save all logs into a file*.
@@ -340,7 +408,8 @@ Response fields:
 - `version` (str): The version of the component.
 - `description` (str): A long description of the component, for example the aggregated information of the embedded softwares.
  
- 
+--------
+
 ### Get the energy state
  
 *Queries the current energy information including battery level if any.*
@@ -365,6 +434,8 @@ Response fields:
 - `battery_level` (float): The battery level from 0.0 (empty) to 100.0 (full).
 - `plugged` (int): 1 if the system is powered by an external source of energy.
  
+--------
+
 ### Get information on the system
 
 *Queries information on the hosting system*.
@@ -432,6 +503,8 @@ Response fields:
 - `core` (dict): Gives information on the Safecor core.
 - `system` (dict): Gives information on the operating system and the machine hardware.
  
+--------
+
 ### Clear sys-usb commands queue
 
 *Queries sys-usb to clear its commands queues*.
@@ -482,6 +555,8 @@ Fields:
 - `source_footprint` (str): The fingerprint of the original source file.
 - `dest_footprint` (str): The fingerprint of the file after the copy. *It must match the source_footprint value*.
  
+--------
+
 ### The state of disk changed
  
 *A disk has been connected or disconnected from the system.
@@ -500,6 +575,8 @@ Fields:
 - `disk` (str): The name of the disk which state has changed.
 - `state`  (str): *connected* if the disk has been connected, otherwise *disconnected*.
  
+--------
+
 ### The GUI is ready
  
 *When the GUI is ready, the splash screen must be removed.*

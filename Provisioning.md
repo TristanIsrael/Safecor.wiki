@@ -19,12 +19,12 @@ Manual provisioning consists of going through an installation process step-by-st
 
 5 - Add binary repositories  
   - Type `$ su - root` and enter the password defined during the installation.  
-  - Run `# vi /etc/apk/repositories` and add the `community` repository, the `Safecor` repository, and any product-specific repositories.  
+  - Run `# vi /etc/apk/repositories` and add the `community` repository, the `Safecor` repository (`https://alefbet.net/github/safecor`), and any product-specific repositories.  
   - Save and exit with `:wq`.
   - Run `# apk update`
 
 6 - Add PGP keys  
-  - Run `# cd /etc/apk/keys` then `# wget [Safecor repository URL]/safecor.rsa.pub`, and repeat the process for other product-specific repositories.  
+  - Run `# cd /etc/apk/keys` then `# wget https://alefbet.net/github/safecor/safecor.rsa.pub`, and repeat the process for other product-specific repositories.  
   - Run `# apk update`.
 
 7 - (Optional, only in development phase) Allow the `admin` user to execute root commands  
@@ -60,3 +60,5 @@ Procedure:
 - At the end, the ISO image will be created in `~/iso`.
 
 The ISO image can be burnt on a DVD-ROM or copied on a USB key.
+
+See also [Boot-from-ISO](Boot-from-ISO.md) for more information on the process of creating an ISO image with Alpine tools.

@@ -3,12 +3,16 @@ This page explains how to debug a system running with Safecor.
 ## Enable debugging
 
 In order to activate the debugging facilities, the file `/etc/default/grub` must be modified.
-Add the sequence `DEBUG=ON` (with a space before if needed) at the end of the line `GRUB_CMDLINE_LINUX_DEFAULT`.
+Add the sequence `debug=on` (with a space before if needed) at the end of the line `GRUB_CMDLINE_LINUX_DEFAULT`.
 
 ## Disable splash screen
 
 Disabling the splash screen might be necessary to see boot messages. In this case add the option `nosplash` to the kernel command line in GRUB during the boot or in the
 file `/etc/default/grub` at the end of the line `GRUB_CMDLINE_LINUX_DEFAULT`.
+
+## Prevent Domains auto-start
+
+By default the Domains are started during the boot of the system. In order to prevent them for starting automatically, the keyword `no_autostart`can be added to the kernel command line.
 
 ## RS-232 Serial link
 
@@ -63,3 +67,13 @@ There are two ways of knowing whether debug is activated:
     }
 }
 ```
+
+## Kernel parameters summary
+
+The following table summarizes the kernel parameters used for debugging:
+
+| Parameter | Action |
+|--|--|
+| debug=on | Activates the debug mode for the system. Enables a serial TTY console. |
+| nosplash | Disables splash screen during the boot. |
+| no_autostart | Prevents the Domains to be automatically started during the boot. |

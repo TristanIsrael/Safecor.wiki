@@ -20,5 +20,5 @@ This page gives details about the graphical design of the project.
 
 Badges **must** be used when creating products with Safecor. You can choose one of the following badges:
 
-![img](images/Made%20with%20Safecor.png)
-![img](images/Built%20on%20Safecor.png)
+![img](images/Made%20with%20Safecor%20small.png)
+![img](images/Built%20on%20Safecor%20small.png)

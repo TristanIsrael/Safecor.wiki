@@ -34,6 +34,7 @@ Notes:
 
 - All peripherals are accessible as USB devices, not PCI, except WLAN card.
 - When using the Dock and running XEN, eth0 and eth1 are inverted.
+- Since Alpine 3.23 WLAN is not available by default because of missing firmware for iwlwifi.
 
 ## Dell Latitude E5510
 

@@ -3,8 +3,8 @@ This page describes the logging strategy and the mechanisms implemented.
 ## Features
 
 Logging occurs at two levels:
-- Operating system: services can record a number of events in files located in `/var/log` or send them to a log manager such as `syslog`.
-- Business application: applications and the platform generate events related to the operation of the product.
+- Operating system: services record events in the file `/var/log/safecor/system.log` through the `syslog` facility.
+- Business application: applications and the platform generate events related to the operation of the product and send them through the messaging bus.
 
 Only business events are covered in this documentation.
 

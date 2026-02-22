@@ -47,6 +47,7 @@ If you want to use Safecor for your products, please have look at these pages:
 - [Provisioning](Provisioning.md)
 - [Python API](Python-api.md)
 - [Roles](Roles.md)
+- [Safecor core](Safecor-core.md)
 - [Sensors](Sensors.md)
 - [Support infrastructure](Support-infrastructure.md)
 - [Test hardware](Tested-hardware.md)
@@ -68,4 +69,5 @@ If you to contribute, please look at the documentations:
 - [Python API documentation on Github Pages](https://tristanisrael.github.io/Safecor)
 - [Protocol](Protocol.md)
 - [Roles](Roles.md)
+- [Safecor core](Safecor-core.md)
 - [Tests](Tests.md)
