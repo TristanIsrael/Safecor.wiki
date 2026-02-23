@@ -1,4 +1,8 @@
-This page describes the Alpine packages composing Safecor official repository.
+This page describes the Alpine packages and ISO images composing Safecor official repository.
+
+## Packages 
+
+The official repository URL is: https://alefbet.net/github/safecor
 
 | Package name | Description |
 |--|--|
@@ -17,3 +21,13 @@ This page describes the Alpine packages composing Safecor official repository.
 | safecor-syslog | A syslog facility for easier third-parties applications logging |
 | safecor-tests | The functional and non-regression tests application for Safecor |
 | safecor-tests-gui | A GUI for the Safecor tests application |
+
+## ISO images
+
+The official repository URL is: https://alefbet.net/github/safecor/iso
+
+| File name | Description |
+|--|--|
+| safecor-diag-x86_64.iso | The diagnostic app that can be executed from a USB key. |
+| safecor-tests-x86_64.iso | The functional and non-regression tests app that can be executed from a USB key. |
+| safecor-safecor-virt-x86_64.iso | The official ISO image for the Domains running in Safecor. Contains only needed kernel modules and configuration. |

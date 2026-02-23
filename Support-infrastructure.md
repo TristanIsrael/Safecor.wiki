@@ -92,13 +92,20 @@ The sections `hote_dhcp`, `hote_http`, `hote_nfs` and `hote_tftp` are used to de
 ## Keep the mirrors up-to-date
 
 The mirrors should be kept up-to-date as frequently as possible (daily to weekly) in order to benefit from the bug and security fixes.
+Scripts are available to ease the local mirror updates.
 
-The script `setup/infrastructure/scripts/update-alpine-mirror.sh` is dedicated to updating a local Alpine mirror. It should be placed in the path of the mirror on the HTTP server.
+### Alpine mirror
 
-Run the script: `./update-alpine-mirror.sh [arch] [version]` where arch is `x86_64`, `armv7` or `aarch64` and version is the version of Alpine to update, for example `3.22`.
+The script `setup/infrastructure/scripts/sync_alpine_repository.sh` is dedicated to updating a local Alpine mirror. It should be placed in the path of the mirror on the HTTP server.
+
+Run the script: `./sync_alpine_repository.sh [arch] [version]` where arch is `x86_64`, `armv7` or `aarch64` and version is the version of Alpine to update, for example `3.22`.
 
 The following command will update the local mirror:
 
-`$ ./udpate-alpine-mirror.sh x86_64 3.22`
+`$ ./sync_alpine_repository.sh x86_64 3.22`
 
 It will update all files in the folder `./alpine/v3.22/main/x86_64` and `./alpine/v3.22/community/x86_64`. The local mirror will be an exact copy of the remote, meaning that all files removed from the official repository will be removed from the local mirror and all files added on the official repository will be added in the local mirror.
+
+### Safecor mirror
+
+The script `setup/infrastructure/scripts/sync_safecor_repository.sh` will update the local Safecor repository while the script `setup/infrastructure/scripts/sync_safecor_iso.sh` will update the local Safecor ISO images. 
