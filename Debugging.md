@@ -68,6 +68,16 @@ There are two ways of knowing whether debug is activated:
 }
 ```
 
+## System diagnostics
+
+There are tools to diagnose a system quickly.
+
+### On Dom0
+
+If you are connected to Dom0 (with serial debug for instance), you can run the script `# /usr/lib/safecor/bin/check-system`
+
+![System state](images/check-system.png)
+
 ## Kernel parameters summary
 
 The following table summarizes the kernel parameters used for debugging:
