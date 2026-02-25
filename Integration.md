@@ -49,10 +49,11 @@ The post install script of the package must call the script `/usr/lib/safecor/bi
 
 ### GUI package
 
-The GUI must be provided into 2 packages :
-- One package in charge of creating the Domain.
-- One package in charge of deploying the GUI into the Domain.
+If you want to provide a Graphical User Interface, you must provide a specific package. This package will be deployed in the Domain `sys-gui` and must only handle **the graphical aspects** of your product.
+
+If your GUI needs an X server, there are two conditions:
   - The package **must** depend on `safecor-gui-base`.
+  - The service `xserver` **must** be started before your application.
 
 ### Data sources
 

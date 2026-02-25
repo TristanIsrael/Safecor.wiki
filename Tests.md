@@ -45,3 +45,17 @@ The [Tests app](https://github.com/TristanIsrael/Safecor/tree/main/python/tests)
 - Download the [ISO image](https://www.alefbet.net/github/safecor/iso/safecor-tests-x86_64.iso)
 - Put it on a USB key using `Rufus` or `dd`
 - Boot on the USB key
+
+## Functional tests
+
+This section describes the functional and non-regression tests.
+
+### Multiple partitions reading
+
+Steps:
+- Partition an external storage with multiple partitions (for example FAT and ExFAT or ExFAT and NTFS).
+- Run the script `fill-test-input-disk.sh` and give the path of one of the mount points as argument. For example `$ ./fill-test-input-disk.sh /media/part_fat`.
+- Run the script again to fill the other partitions created.
+- Start the test appliance.
+- Run the test plan.
+- Connect the storage when asked.

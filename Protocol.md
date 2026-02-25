@@ -254,16 +254,20 @@ Response fields:
 *Ask the restart of a Domain*.
  
 Request topic: `system/workflow/restart/request`
+
 Request payload:
 ```
 {
     "domain_name": "my_domain
 }
 ```
+
 Request fields:
 - `domain_name` (str): The name of the Domain to restart. It must match an existing Domain like `sys-usb`, `sys-gui`, or a Domain defined in the `topology.json` file.
  
+
 Response topic: `system/workflow/restart/response`
+
 Response payload:
 ```
 {
@@ -271,6 +275,7 @@ Response payload:
     "reason: ""
 }
 ```
+
 Response fields:
 - `domain_name` (str): The domain name which was queried to restart.
 - `state` (str): *accepted* if the system accepted the shutdown or *refused* if the system rejected the shutdown.
