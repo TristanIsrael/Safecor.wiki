@@ -253,7 +253,7 @@ Response fields:
  
 *Ask the restart of a Domain*.
  
-Request topic: `system/workflow/restart/request`
+Request topic: `system/workflow/restart_domain/request`
 
 Request payload:
 ```
@@ -266,7 +266,7 @@ Request fields:
 - `domain_name` (str): The name of the Domain to restart. It must match an existing Domain like `sys-usb`, `sys-gui`, or a Domain defined in the `topology.json` file.
  
 
-Response topic: `system/workflow/restart/response`
+Response topic: `system/workflow/restart_domain/response`
 
 Response payload:
 ```
