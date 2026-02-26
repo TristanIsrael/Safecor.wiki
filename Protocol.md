@@ -78,7 +78,7 @@ Response fields:
  
 --------
 
-### Mount a virtual disk
+### Mount a virtual disk or an archive
 
 *Try to mount a .iso, .vmdk, etc as a new disk. If the mount is successful, a disk state
 notification will be sent*
@@ -97,7 +97,9 @@ Request fields:
 - `disk` (str): The disk the file belongs to.
 - `filepath` (str): The complete path of the file to mount
 
-NOTE: The file will be mounted read-only, it is not possible to modify it.
+NOTES: 
+- The file will be mounted read-only, it is not possible to modify it.
+- The file extensions accepted are: `.tar`, `.tar.gz`, `.tar.bz2`, `.tar.xz`, `tar.zst`, `tar.lz4`, `cpio.gz`, `.tgz`, `.xz`, `.gz`, `.bz2`, `.lzma`, `.lz`, `.lz4`, `.zst`, `.Z`, `.cpio`, `.a`, `.ar`, `.deb`, `.zip`, `.jar`, `.war`, `.ear`, `.apk`, `.7z`, `.xar`, `.pkg`, `.lha`, `.lzh`, `.cab`, `.rar`, `.mtree` 
 
 --------
 
