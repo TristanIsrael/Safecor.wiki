@@ -7,7 +7,7 @@ The official repository URL is: https://alefbet.net/github/safecor
 | Package name | Description |
 |--|--|
 | py3-paho-mqtt2 | Paho MQTT official library version 2.1.0 (*currently not available upstream*) |
-| safecor-alpine-iso | An ISO image of Alpine standard embedded for Safecor Domains bootup | 
+| safecor-alpine-iso | **[DEPRECATED]** An ISO image of Alpine standard embedded for Safecor Domains bootup | 
 | safecor-alpine-virt | An Alpine-*virt* kernel compiled from *Alpine upstream source* with additional modules for sys-usb |
 | safecor-container-debian | An LXC container with a minimal Debian **only for use in DomUs** |
 | safecor-core | The core of the Safecor system |

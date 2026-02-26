@@ -59,3 +59,7 @@ Steps:
 - Start the test appliance.
 - Run the test plan.
 - Connect the storage when asked.
+
+### File mounting
+
+The test USB disk must have at least one ISO and archive files (.zip, .tar.bz2 and .7z)
