@@ -1,11 +1,29 @@
-This page is intended to the developers of Safecor.
+This page is dedicated to the developers of Safecor.
 
 ## Requirements
 
 This section describes the requirements for building a development computer.
 
 - Safecor uses `python 3` for the core services and scripts.
-- An [Alpine build environment](https://wiki.alpinelinux.org/wiki/Setting_up_the_build_environment_on_HDD) must be prepared.
+- An [Alpine build environment](https://wiki.alpinelinux.org/wiki/Setting_up_the_build_environment_on_HDD) can be used but there are `Docker` scripts to simplify the process.
+
+### Docker scripts
+
+The Alpine environement is necessary to calculate de checksums of the sources for the packages and verify they cen be generated. The following scripts are made to helper developers achieving these tasks.
+
+The docker scripts can be used on any computer capable of running Docker, with any processor architecture. Nevertheless the packages will be targeted to the `x86_64` architecture.
+
+The files are located in the folder `setup/docker`.
+
+| File | Description |
+|--|--|
+| create-dev-image.sh | This shell script creates an Alpine build environment image with all the necessary to build Safecor. The image is named `alpine-dev`. |
+| docker-cmd.sh | This shell script can be used to execute a single command in a container based on `alpine-dev`. The container is destroyed at the end. Usage: `$ ./docker-cmd.sh 'uname -a'` (don't forget the quotes). |
+| docker-shell.sh | This shell script can be used to create a container based on `alpine-dev` and get a shell on it. The container is destroyed when the shell is quit. |
+| Dockerfile | This is the recipe for the image `alpine-dev`. |
+| repositories | This file can be used to override the default repositories located on Internet. To use it, set the environment variable `OVERRIDE_REPOSITORIES=1`. Example: `OVERRIDE_REPOSITORIES=1 ./docker-shell.sh` |
+| safecor.rsa.pub | This is the Safecor repository official public key that is injected into the `alpine-dev` image. |
+| update-all-checksums.sh | This script can be used to calculate the checksums for every APKBUILD file in the project. |
 
 ## Build the packages
 
@@ -16,39 +34,7 @@ The steps for building the packages are:
 
 The packages will be available in the folder `~/packages/safecor/<arch>`.
 
-## safecor-alpine-iso
 
-This package creates a modified ISO for the HVM DomU in a system running Safecor. It is a dependency for `safecor-core`. 
-
-It compiles the Linux kernel and adds modules needed in `sys-usb` and `sys-gui`, then it creates the ISO image used when booting the DomU.
-
-*The compilation of the kernel is a very long process (multiple hours)*.
-
-### Incremental build of the kernel
-
-In the case you want to add a module or make tests with or without some modules you have to:
-- Make a first complete build and keep all the data (`abuild -K`)
-- Enter in the `src/safecor-alpine-virt-x.xx/aports/main/linux-lts`
-- Edit the file `virt.x86_64.config` file
-- Enter in the directory `src/linux-x.xx`
-- Execute `$ cp ../virt.x86-64.config .config`
-- Execute `$ make olddefconfig`
-- Execute `$ make prepare`
-- Execute `$ make modules_prepare`
-- Execute `$ make modules`
-
-*The -j option should be used in make to accelerate the build.*
-
-To compile only one module, execute `$ make drivers/the/module`. For exemple `$ make drivers/usb/serial/ftdi_sio.ko`.
-
-*[Package the module]*
-
-Then the ISO image should be built again with the command `$ ./mkimage.sh --profile virt --repository "$HOME"/packages/main --repository https://dl-cdn.alpinelinux.org/alpine/v$pkgver/main --arch x86_64 --outdir "$HOME"/iso`. 
-
-Another way to test is to copy the modules directly from the build system to the testing system:
-- Install the modules in a temporary folder : `$ make INSTALL_MOD_PATH=/tmp/modules modules_install`
-- Module will be in `/tmp/lib/modules/6.x.x-virt` they can be copied to the target.
-- On the target system, execute `# depmod -a` before using the new modules.
 
 ## Miscellaneous
 
