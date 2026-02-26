@@ -83,7 +83,7 @@ Response fields:
 *Try to mount a .iso, .vmdk, etc as a new disk. If the mount is successful, a disk state
 notification will be sent*
 
-Request topic: `system/disk/mount_file/request`
+Request topic: `system/disks/mount_file/request`
 
 Request payload:
 ```
@@ -108,7 +108,7 @@ NOTES:
 *Unmount a disk that has been previously mounted. If the unmount is successful, a disk state
 notification will be sent*
 
-Request topic: `system/disk/unmount/request`
+Request topic: `system/disks/unmount/request`
 
 Request payload:
 ```
