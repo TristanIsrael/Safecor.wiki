@@ -6,11 +6,13 @@ This is a typical `topology.json`:
     "usb": {
         "use": 1
     },
+    "pci": {
+        "blacklist": [ "00:0d.0" ]
+    }
     "gui": {
         "use": 1,
         "app-package": "app-gui",
         "memory": 1000,
-        "app-package": "app-apk-package",
         "screen": {
             "rotation": 0
         }
@@ -106,3 +108,7 @@ Example :
 }
 
 ```
+
+## See also
+
+- [Configuration management](Configuration-management.md)
