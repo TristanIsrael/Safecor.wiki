@@ -12,7 +12,7 @@ For all these reasons Safecor provides a configuration management system that he
 
 The device is identified with the help of the [DMI (Desktop Management Interface)](https://en.wikipedia.org/wiki/Desktop_Management_Interface) API.
 
-Safecor reads and analysis the DMI information provided by the firmware of the device, and this information can be used to match a configuration.
+Safecor reads and analyzes the DMI information provided by the firmware of the device, and this information can be used to match a configuration.
 
 ## Defining a configuration
 

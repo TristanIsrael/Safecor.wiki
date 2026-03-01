@@ -1,4 +1,18 @@
-This page describes the format of the topology file.
+This page describes the topology principles in Safecor.
+
+The topology works like an *infra-as-code* mechanism: it delegates (part of) the definition of the system technical characteristics to the developer of the product.
+
+In Safecor, the topology definition allows to:
+- declare the product name and other information,
+- enable/disable the USB bus,
+- enable/disable the graphics,
+- blacklist PCI devices,
+- define a package to install for the Graphical User Interface (GUI),
+- define the memory allocated to the GUI,
+- rotate the screen,
+- define the CPU allocation to the Domains,
+- declare business Domains, their memory and package to install to,
+- define [configurations](Configuration-management.md) to match specific hardware.
 
 This is a typical `topology.json`:
 ```
