@@ -122,9 +122,9 @@ Request fields:
 
 --------
 
-### Copy a file in the repository
+### Read a file in the repository
  
-*Copy a file from an external storage to the local repository of the system*.
+*Read a file from an external storage to the local repository of the system*.
  
 Request topic: `system/disks/read_file/request`
  
@@ -142,6 +142,42 @@ Request fields:
  
 Response topic: *See New file notification*
  
+--------
+
+### Copy a file to a storage
+
+Request topic: `system/disks/copy_file/request`
+
+Request payload:
+```
+{
+    "disk": "source_disk",
+    "filepath": "/my/file.txt",
+    "destination": "destination_disk"
+}
+```
+
+Request fields:
+- `disk` (str): The disk the file belongs to.
+- `filepath` (str): The complete path of the file.
+- `destination` (str): The name of the destination disk.
+
+Response topic: `system/disks/copy_file/response`
+
+Response payload:
+```
+{
+    "filepath": "/my/file.txt", 
+    "status": "ok", 
+    "fingerprint": "12345678901234567890"
+}
+```
+
+Response fields:
+- `filepath` (str): The complete path of the copied file.
+- `status` (str): The status of the copy ("ok" or "error")
+- `fingerprint` (str): The fingerprint of the file on the destination disk.
+
 --------
 
 ### Delete a file
