@@ -162,6 +162,8 @@ Request fields:
 - `disk` (str) : The disk the file belongs to.
 - `filepath` (str) : The complete path of the file.
 
+When the file is deleted, the notification *deleted_file* will be sent.
+
 --------
 
 ### Calculate a file fingerprint
@@ -595,6 +597,24 @@ The disks states are:
 Topic: `system/workflow/gui_ready`
  
 Payload: `{}`
+
+---------
+
+### A file has been deleted
+
+*A file has been deleted after a call to `delete_file`*
+
+Topic: `system/disks/deleted_file`
+
+Payload: 
+```
+{
+    "disk": "disk1",
+    "filepath": "/my/file.ext"
+}
+```
+
+---------
  
 ## Debugging
 
