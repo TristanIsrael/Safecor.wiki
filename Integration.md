@@ -109,3 +109,13 @@ That PCI bus must be *blacklisted* in the `topology.json` file of the product th
 ```
 
 This section blacklists the PCI bus `0000:00:0d.0` which won't be captured by sys-usb nor the Dom0.
+
+## Users and permissions
+
+In a Domain, the group `safecor` is used to manage permissions at different points of the Domain.
+
+If you want a process to use the storage it will have to be ran with a user that belongs to the group `safecor`. 
+
+You will have to:
+- Make the package depend on `safecor-domu-base`.
+- Create the user in the post-install script and put it in the `safecor` group. The package `safecor-domu-base` already installs the Alpine package `shadow` that contains the necessary tools.
