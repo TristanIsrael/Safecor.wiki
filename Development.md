@@ -2,39 +2,45 @@ This page is dedicated to the developers of Safecor.
 
 ## Requirements
 
-This section describes the requirements for building a development computer.
+Safecor is developed with a few technologies:
+- The API, controllers and services are developped in [Python 3](https://python.org/).
+- The system base is [Alpine Linux](https://alpinelinux.org/). 
+- Some scripts are developped in `shell` language.
+- Tests apps are developped with [Qt](https://qt.io/) and particularly [PySide (Qt for Python)](https://wiki.qt.io/Qt_for_Python/)
 
-- Safecor uses `python 3` for the core services and scripts.
-- An [Alpine build environment](https://wiki.alpinelinux.org/wiki/Setting_up_the_build_environment_on_HDD) can be used but there are `Docker` scripts to simplify the process.
+## Setup the developer's environment
 
-### Docker scripts
+A developer's environement can be setup on Windows, GNU/Linux or MacOS. It uses tools that operate on all these operational systems.
 
-The Alpine environement is necessary to calculate de checksums of the sources for the packages and verify they cen be generated. The following scripts are made to helper developers achieving these tasks.
+You can develop directly on an `Alpine Linux` environment. In this case you can skip the `Docker` section.
 
-The docker scripts can be used on any computer capable of running Docker, with any processor architecture. Nevertheless the packages will be targeted to the `x86_64` architecture.
+### Source code management
 
-The files are located in the folder `setup/docker`.
+The source code is maintained on [Github](https://github.com/). At least a `git` command line should be installed on your environement. Otherwise, graphical tools like `Github Desktop` can be used.
 
-| File | Description |
-|--|--|
-| create-dev-image.sh | This shell script creates an Alpine build environment image with all the necessary to build Safecor. The image is named `alpine-dev`. |
-| docker-cmd.sh | This shell script can be used to execute a single command in a container based on `alpine-dev`. The container is destroyed at the end. Usage: `$ ./docker-cmd.sh 'uname -a'` (don't forget the quotes). |
-| docker-shell.sh | This shell script can be used to create a container based on `alpine-dev` and get a shell on it. The container is destroyed when the shell is quit. |
-| Dockerfile | This is the recipe for the image `alpine-dev`. |
-| repositories | This file can be used to override the default repositories located on Internet. To use it, set the environment variable `OVERRIDE_REPOSITORIES=1`. Example: `OVERRIDE_REPOSITORIES=1 ./docker-shell.sh` |
-| safecor.rsa.pub | This is the Safecor repository official public key that is injected into the `alpine-dev` image. |
-| update-all-checksums.sh | This script can be used to calculate the checksums for every APKBUILD file in the project. |
+### Coding tools
 
-## Build the packages
+The source code is provided with a default configuration for [Visual Studio Code](https://code.visualstudio.com/). The usage of VSCode is not mandatory, any code editor can be used to edit shell scripts and python code.
 
-The steps for building the packages are:
-- `git clone` the project.
-- Enter each source folder in the `setup` directory.
-- Run `abuild checksum && abuild -r`.
+Test unittests are coded in Python using the module `unittests` and can be executed from the command line.
 
-The packages will be available in the folder `~/packages/safecor/<arch>`.
+### Qt environment
 
+In order to code on the tests and diag apps, the [Qt](https://download.qt.io/) environment is necessary.
 
+### Build environment on Docker
+
+The build environment is necessary to calculate the checksums of the Alpine packages and build the packages for local tests.
+
+A build environment requires an `Alpine Linux` setup. This can be done in a virtual machine or a Docker. This section documents the Docker environment as the scripts and images are provided for Docker and this can be done on Windows, GNU/Linux and MacOS.
+
+First of all you need to install Docker, preferably with [Docker desktop](https://www.docker.com/products/docker-desktop/).
+
+The only image required is an official Alpine Linux image `alpine-latest`. It will downloaded automatically by the setup script.
+
+Once Docker is setup on your system, you have to run the script `setup/docker/create-dev-image.sh`. You may have to adapt the `DOCKER_PATH` variable in the script to match your environment.
+
+At the end of the script execution, you will have a new image named `safecor-dev`. This is the image that will be used for all the tasks, it is prepared with all the necessary tools.
 
 ## Miscellaneous
 
@@ -43,3 +49,37 @@ Different aspects of the development and integration of Safecor.
 ### Splash screen
 
 In Alpine Linux, a splash screen is automatically shown when a file named `fbsplash[0-9].ppm` is present on the root of a device mounted in `/media`, which includes the initramfs. An additional `fbsplash[0-9].cff` can be provided to configure the image aspect (see [fbsplash busybox](https://github.com/brgl/busybox/blob/master/miscutils/fbsplash.c)).
+
+## Notes
+
+This sections contains different notes for the developers...
+
+### 9p file transfert performance
+
+Measured between a USB HDD on `sys-usb` and the storage on `Dom0`:
+
+| command | mount msize | tool options | file size | Duration | Rate | Result |
+|--|--|--|--|--|--|--|
+| cp (coreutils) | 262 144 | - | 2 277 091 816 | 18,5s | 123 MB/s | Success -> Failure? |
+| cp (coreutils) | 524 288 | - | 2 277 091 816 | - | - | Failure |
+| cp (coreutils) | 65 535 | - | 2 277 091 816 | 21,2s | 107 MB/s | Success |
+| cp (coreutils) | **131 072** | - | 2 277 091 816 | 18,35s | **124 MB/s** | Success |
+||||||||
+| dd (coreutils) | 65 535 | bs=512 | 2 277 091 816 | *minutes* | - | Success |
+| dd (coreutils) | 65 535 | bs=1M | 2 277 091 816 | 18,05s | 126 MB/s | Success |
+| dd (coreutils) | 65 535 | bs=4M | 2 277 091 816 | 19,02s | 120 MB/s | Success |
+| dd (coreutils) | 262 144 | bs=4M | 2 277 091 816 | - | - | Failure |
+| dd (coreutils) | 262 144 | bs=1M | 2 277 091 816 | - | - | Failure |
+| dd (coreutils) | 262 144 | bs=512 | 2 277 091 816 | *minutes* | - | Failure |
+| dd (coreutils) | 131 072 | bs=512 | 2 277 091 816 | *minutes* | - | Failure |
+| dd (coreutils) | 131 072 | bs=1M | 2 277 091 816 | 18,02s | 126 MB/s | Success |
+| dd (coreutils) | 131 072 | bs=4M | 2 277 091 816 | 18,32s | 124 MB/s | Success |
+||||||||
+| rsync | 131 072 | - | 2 277 091 816 | - | - | Failure |
+| rsync | 131 072 | - | 2 277 091 816 | - | - | Failure |
+| rsync | *default* | - | 2 277 091 816 | - | - | Failure |
+| rsync | 262 144 | - | 2 277 091 816 | - | - | Failure |
+
+*Measured on a Durabook R8 Core i7*
+
+2277091816
