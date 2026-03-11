@@ -1,54 +1,50 @@
-**/!\ Obsolete /!\\**
-
 This page explains how to build or rebuild Alpine packages for your products.
 
-## References
+## Requirements
 
-- https://wiki.alpinelinux.org/wiki/Creating_an_Alpine_package
-- https://wiki.alpinelinux.org/wiki/Abuild_and_Helpers
+This section describes the requirements for building a development computer.
 
-## Setting Up an Maintainer workstation
+- An [Alpine build environment](https://wiki.alpinelinux.org/wiki/Setting_up_the_build_environment_on_HDD) can be used but there are `Docker` scripts to simplify the process.
 
-- Install an Alpine Standard virtual machine
-- Create a user named `admin`
-- Enable the `community` repository in `/etc/apk/repositories`
-- Run: `# apk update`
-- Install `sudo` and `visudo`:  
-  `$ sudo apk add sudo`
-- Add the `admin` user to the `sudoers` group using:  
-  `$ sudo visudo`
-- Install the Alpine SDK:  
-  `$ sudo apk add alpine-sdk`
-- Add the `admin` user to the `abuild` group:  
-  `$ sudo addgroup admin abuild`
-- Generate an abuild key pair:  
-  `$ abuild-keygen -a -i`  
-  When prompted, provide the following path: `/home/admin/.abuild/panoptiscan.rsa`
-- Install Git:  
-  `$ sudo apk add git`
+## Docker scripts
 
-## Warning
+The Alpine environement is necessary to calculate de checksums of the sources for the packages and verify they cen be generated. The following scripts are made to helper developers achieving these tasks.
 
-Always use `rsync` instead of `scp` when copying Alpine packages to the build VM.  
-`scp` breaks symbolic links, which may lead to build errors or inconsistencies.
+The docker scripts can be used on any computer capable of running Docker, with any processor architecture. Nevertheless the packages will be targeted to the `x86_64` architecture.
 
-## Building Packages
+The files are located in the folder `setup/docker`.
 
-- Clone the Panoptiscan repository:  
-  `$ cd ; git clone <repository_url>`
-- Navigate to the build folder:  
-  `$ cd ~/Safecor/setup/packages/`
-- Choose a package directory:  
-  `$ cd <package_name>`
-- Start the build process:  
-  `$ abuild checksum && abuild -r`
+| File | Description |
+|--|--|
+| create-dev-image.sh | This shell script creates an Alpine build environment image with all the necessary to build Safecor. The image is named `alpine-dev`. |
+| docker-cmd.sh | This shell script can be used to execute a single command in a container based on `alpine-dev`. The container is destroyed at the end. Usage: `$ ./docker-cmd.sh 'uname -a'` (don't forget the quotes). |
+| docker-shell.sh | This shell script can be used to create a container based on `alpine-dev` and get a shell on it. The container is destroyed when the shell is quit. |
+| Dockerfile | This is the recipe for the image `alpine-dev`. |
+| repositories | This file can be used to override the default repositories located on Internet. To use it, set the environment variable `OVERRIDE_REPOSITORIES=1`. Example: `OVERRIDE_REPOSITORIES=1 ./docker-shell.sh` |
+| safecor.rsa.pub | This is the Safecor repository official public key that is injected into the `alpine-dev` image. |
+| update-all-checksums.sh | This script can be used to calculate the checksums for every APKBUILD file in the project. |
 
-### Package-Specific Instructions
+## Build the packages (Alpine environment)
 
-This section outlines additional instructions for specific packages, if needed.
+The steps for building the packages are:
+- `git clone` the project.
+- Enter each source folder in the `setup` directory.
+- Run `abuild checksum && abuild -r`.
 
-## Implement an automatic building environment
+The packages will be available in the folder `~/packages/safecor/<arch>`.
 
-The best way to maintain a product is by using an environement which builds all the packages in one time and runs a test suite to validate them. This sections show a way to achieved this.
+## Build the packages (Docker environement)
 
-(to be completed).
+The docker environment can be used to calculate the checksums and build the packages for local tests.
+
+### Create a local abuild key
+
+Todo
+
+### Update the checksums
+
+Todo
+
+### Build the packages
+
+Todo
