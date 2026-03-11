@@ -61,4 +61,4 @@ Procedure:
 
 The ISO image can be burnt on a DVD-ROM or copied on a USB key.
 
-See also [Boot-from-ISO](Boot-from-ISO.md) for more information on the process of creating an ISO image with Alpine tools.
+See also [Boot-from-ISO](Boot-from-ISO) for more information on the process of creating an ISO image with Alpine tools.

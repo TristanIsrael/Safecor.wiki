@@ -125,4 +125,4 @@ Example :
 
 ## See also
 
-- [Configuration management](Configuration-management.md)
+- [Configuration management](Configuration-management)

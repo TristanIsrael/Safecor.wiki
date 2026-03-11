@@ -80,6 +80,6 @@ This section provides technical details about the core domain `sys-net`.
 
 ## See also
 
-- [List of packages](Packages.md)
-- [Safecor core](Safecor-core.md)
-- [Topology](Topology.md)
+- [List of packages](Packages)
+- [Safecor core](Safecor-core)
+- [Topology](Topology)
