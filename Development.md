@@ -60,20 +60,25 @@ Measured between a USB HDD on `sys-usb` and the storage on `Dom0`:
 
 | command | mount msize | tool options | file size | Duration | Rate | Result |
 |--|--|--|--|--|--|--|
-| cp (coreutils) | 262 144 | - | 2 277 091 816 | 18,5s | 123 MB/s | Success -> Failure? |
-| cp (coreutils) | 524 288 | - | 2 277 091 816 | - | - | Failure |
 | cp (coreutils) | 65 535 | - | 2 277 091 816 | 21,2s | 107 MB/s | Success |
 | cp (coreutils) | **131 072** | - | 2 277 091 816 | 18,35s | **124 MB/s** | Success |
+| cp (coreutils) | 262 144 | - | 2 277 091 816 | 18,5s | 123 MB/s | Success -> Failure? |
+| cp (coreutils) | 524 288 | - | 2 277 091 816 | - | - | Failure |
+||||||||
+| cp (Busybox) | 65 535 | - | 2 277 091 816 | 18,71s | 121 MB/s | Success |
+| cp (Busybox) | 131 072 | - | 2 277 091 816 | 18,45s | 123 MB/s | Success |
+| cp (Busybox) | 262 144 | - | 2 277 091 816 | 18,53s | 123 MB/s | Success |
+| cp (Busybox) | 524 288 | - | 2 277 091 816 | 18,4s | 124 MB/s | Success |
 ||||||||
 | dd (coreutils) | 65 535 | bs=512 | 2 277 091 816 | *minutes* | - | Success |
 | dd (coreutils) | 65 535 | bs=1M | 2 277 091 816 | 18,05s | 126 MB/s | Success |
 | dd (coreutils) | 65 535 | bs=4M | 2 277 091 816 | 19,02s | 120 MB/s | Success |
-| dd (coreutils) | 262 144 | bs=4M | 2 277 091 816 | - | - | Failure |
-| dd (coreutils) | 262 144 | bs=1M | 2 277 091 816 | - | - | Failure |
-| dd (coreutils) | 262 144 | bs=512 | 2 277 091 816 | *minutes* | - | Failure |
 | dd (coreutils) | 131 072 | bs=512 | 2 277 091 816 | *minutes* | - | Failure |
 | dd (coreutils) | 131 072 | bs=1M | 2 277 091 816 | 18,02s | 126 MB/s | Success |
 | dd (coreutils) | 131 072 | bs=4M | 2 277 091 816 | 18,32s | 124 MB/s | Success |
+| dd (coreutils) | 262 144 | bs=4M | 2 277 091 816 | - | - | Failure |
+| dd (coreutils) | 262 144 | bs=1M | 2 277 091 816 | - | - | Failure |
+| dd (coreutils) | 262 144 | bs=512 | 2 277 091 816 | *minutes* | - | Failure |
 ||||||||
 | rsync | 131 072 | - | 2 277 091 816 | - | - | Failure |
 | rsync | 131 072 | - | 2 277 091 816 | - | - | Failure |
