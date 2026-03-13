@@ -18,6 +18,23 @@ You can develop directly on an `Alpine Linux` environment. In this case you can 
 
 The source code is maintained on [Github](https://github.com/). At least a `git` command line should be installed on your environement. Otherwise, graphical tools like `Github Desktop` can be used.
 
+#### Synchronize offline repository
+
+The best way to work with an offline repository and sync it with the main repository is to use git commands:
+
+```
+# Initialize the offline repository
+$ git init --bare /external/storage/safecor.git
+
+# Synchronize the offline repository (official -> offline)
+$ cd safecor_dir
+$ git push /external/storage/safecor.git main
+
+# Synchronize the official repository (offline -> official)
+$ cd safecor_dir
+$ git pull /external/storage/safecor.git main
+```
+
 ### Coding tools
 
 The source code is provided with a default configuration for [Visual Studio Code](https://code.visualstudio.com/). The usage of VSCode is not mandatory, any code editor can be used to edit shell scripts and python code.
@@ -69,6 +86,7 @@ Measured between a USB HDD on `sys-usb` and the storage on `Dom0`:
 | cp (Busybox) | 131 072 | - | 2 277 091 816 | 18,45s | 123 MB/s | Success |
 | cp (Busybox) | 262 144 | - | 2 277 091 816 | 18,53s | 123 MB/s | Success |
 | cp (Busybox) | 524 288 | - | 2 277 091 816 | 18,4s | 124 MB/s | Success |
+| cp (Busybox) | 32 768 | - | 2 277 091 816 | 36,2s | 63 MB/s | Success |
 ||||||||
 | dd (coreutils) | 65 535 | bs=512 | 2 277 091 816 | *minutes* | - | Success |
 | dd (coreutils) | 65 535 | bs=1M | 2 277 091 816 | 18,05s | 126 MB/s | Success |
@@ -84,7 +102,22 @@ Measured between a USB HDD on `sys-usb` and the storage on `Dom0`:
 | rsync | 131 072 | - | 2 277 091 816 | - | - | Failure |
 | rsync | *default* | - | 2 277 091 816 | - | - | Failure |
 | rsync | 262 144 | - | 2 277 091 816 | - | - | Failure |
+||||||||
+| python routine | 131 072 | chunk size = 131 072 | - | - | Failure |
+| python routine | 131 072 | chunk size = 65 536 | 23,5s | 97 MB/s | Success |
+| python routine | 131 072 | chunk size = 32 768 | - | - | Failure |
+| python routine | 32 768 | chunk size = 32 768 | 45,6s | 50 MB/s | Failure |
 
 *Measured on a Durabook R8 Core i7*
 
-2277091816
+Kernel optimizations:
+- free page cache: `# echo 3 > /proc/sys/vm/drop_caches`
+- reduce cache pressure: `# sysctl vm.vfs_cache_pressure=200`
+- increase compaction proactiveness: `# sysctl vm.compaction_proactiveness=80`
+- reserve minimum available RAM: `# sysctl vm.min_free_kbytes=131072`
+
+**Best configuration for `sys-usb`**:
+- `msize = 131 072`
+- `vm.vfs_cache_pressure=200`
+- `vm.compaction_proactiveness=100`
+- `vm.min_free_kbytes=102400`
