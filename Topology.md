@@ -43,7 +43,8 @@ This is a typical `topology.json`:
                 "name": "myapp-function1",
                 "package": "myapp-function1",
                 "memory": 4096,
-                "vcpu_group": "my_group"
+                "vcpu_group": "my_group",
+                "temp_disk_size": 4096
             },
             {
                 "name": "myapp-function2",
@@ -75,6 +76,7 @@ Here is the detail of the keys:
 | business.domains.<entry>.name | string | Gives a name to the Domain. |
 | business.domains.<entry>.package | string | Defines the package (APK) which will be installed in the Domain. |
 | business.domains.<entry>.memory | int | Defines the memory, in MB, which whould be allocated to the Domain. |
+| business.domains.<entry>.temp_disk | int | If defined, a disk will be created with size in `MB` and mounted in the Domain on `/tmp` |
 
 ## Resource management
 
