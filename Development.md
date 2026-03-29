@@ -121,3 +121,29 @@ Kernel optimizations:
 - `vm.vfs_cache_pressure=200`
 - `vm.compaction_proactiveness=100`
 - `vm.min_free_kbytes=102400`
+
+### Domain disk usage optimization
+
+Resources usage after boot on Domain with only vanilla ISO:
+- RAM used: 86 MB
+- Disk used: 11.4 MB
+
+After safecor-lib install:
+- RAM used: 70.8 MB
+- Disk used: 58.2 MB
+- /usr/: 54 MB (+4 MB with ncdu for analysis)
+  - lib/python/: 33.6 MB
+
+After safecor-gui-base install:
+- RAM used: 87 MB
+- Disk used: 373.7 MB
+  - /usr/: 361.3 MB
+    - lib/: 338.8 MB
+      *- libLLVM.so.19.1: 153.6 MB -> MESA*
+      *- gallium-pipe/: 83 MB -> MESA*
+      *- libgallium-24.2.8.so: 37 MB -> MESA*
+      - python3.12/: 33.6 MB
+
+After safecor-gui-base without MESA DRI:
+- RAM used: 68 MB
+- Disk used: 330 MB
