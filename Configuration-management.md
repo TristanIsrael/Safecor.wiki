@@ -1,12 +1,18 @@
 This page explains how the configuration works in Safecor.
 
-## What is configuration management
+## What is configuration management?
 
 A configuration is a set of parameters and behaviours that can be applied to a specific hardware.
 
 In a fleet of heterogeneous devices, for example tablets and various computers, there will be different sizes of displays, tablets will have a rotated (landscape) display with touchscreen while computers will have a regular (landscape) display. But you might want to rotate the screen differently to have a portrait orientation. Some hardware will need to be disabled for security or operational reasons, particularly PCI devices or buses.
 
 For all these reasons Safecor provides a configuration management system that helps you defines settings specific to a device family or type.
+
+## Settings hierarchy
+
+Some of the settings can be defined on the kernel's command line (for an ISO image or network boot) or only in the [Topology](Topology.md). The hierarchy rule defines which setting is kept over the others.
+
+*When a setting in defined in the Topology **and** on the command line, the **command line** value is kept*
 
 ## Device management
 
@@ -98,3 +104,4 @@ Nnow if you want to create a configuration for Abraham's device you can do:
 ## Default configuration
 
 If the device running Safecor matches none of the configuration, the default configuration will be applied. The default configuration corresponds to all the settings outside of the section `configurations` in the topology.
+

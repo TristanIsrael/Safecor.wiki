@@ -56,27 +56,59 @@ This is a typical `topology.json`:
     },
     "product": {
         "name": "Safecor",
-        "splash_bgcolor": "#1ca9f7"
+        "splash_bgcolor": "#1ca9f7",
+        "languages": [ "en", "fr" ],
+        "default_language": "en"
     }
 
 }
 ```
 
-## Keywords details
+## Sections
 
-Here is the detail of the keys:
+Here is the detail of each settings section.
+
+### `usb`
+
+The `usb` section defines the settings for the USB functions of the system.
+
 | Key | Type | Description |
 |--|--|--|
-| usb.use | int | Set to 1 if the Domain `sys-usb` should be setup and used, else 0.|
-| gui.use | int | Set to 1 if the Domain `sys-gui` should be setup and used, else 0. `sys-usb` should be used when the product comes with a GUI. |
-| gui.memory | int | Defines the memory, in MB, which should be allocated to `sys-gui` to run the GUI application. |
-| gui.app-package | string | When `sys-gui` starts, it must install a package (APK) which provides the GUI application and its dependencies. |
-| gui.screen.rotation | int | Defines the rotation of the screen if needed, for example on a tablet. Accepted valued are: 0, 90, 180 or 270. |
-| *business.domains* | *array* | *This sections defines the domains which will be created on startup.* |
-| business.domains.<entry>.name | string | Gives a name to the Domain. |
-| business.domains.<entry>.package | string | Defines the package (APK) which will be installed in the Domain. |
-| business.domains.<entry>.memory | int | Defines the memory, in MB, which whould be allocated to the Domain. |
-| business.domains.<entry>.temp_disk | int | If defined, a disk will be created with size in `MB` and mounted in the Domain on `/tmp` |
+| use | int | Set to 1 if the Domain `sys-usb` should be setup and used, else 0.|
+
+### `gui` 
+
+The `gui` section defines the settings for the Graphical User Interface.
+
+| Key | Type | Description |
+|--|--|--|
+| use | int | Set to 1 if the Domain `sys-gui` should be setup and used, else 0. `sys-usb` should be used when the product comes with a GUI. |
+| memory | int | Defines the memory, in MB, which should be allocated to `sys-gui` to run the GUI application. |
+| app-package | string | When `sys-gui` starts, it must install a package (APK) which provides the GUI application and its dependencies. |
+| screen.rotation | int | Defines the rotation of the screen if needed, for example on a tablet. Accepted valued are: 0, 90, 180 or 270. |
+
+### `business`
+
+The `business` section defines the settings for the business components of the system, including the Domains.
+
+| Key | Type | Description |
+|--|--|--|
+| *domains* | *array* | *This sections defines the domains which will be created on startup.* |
+| domains.<entry>.name | string | Gives a name to the Domain. |
+| domains.<entry>.package | string | Defines the package (APK) which will be installed in the Domain. |
+| domains.<entry>.memory | int | Defines the memory, in MB, which whould be allocated to the Domain. |
+| domains.<entry>.temp_disk | int | If defined, a disk will be created with size in `MB` and mounted in the Domain on `/tmp` |
+
+### `product`
+
+The `product` section defines the settings for the definition of the product and global settings.
+
+| Key | Type | Description |
+|--|--|--|
+| name | string | The name of the product |
+| splash_bgcolor | The color that will be added in the background of the boot logo |
+| languages | The list of languages handled by the product, including the business components |
+| default_language | The default language that will be used by the system |
 
 ## Resource management
 

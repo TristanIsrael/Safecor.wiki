@@ -558,7 +558,7 @@ Request topic : `system/sys-usb/clear-queues/request`
 
 Request payload: `{}`
 
-Response topic: `system/sys-usb/clear-queues/request`
+Response topic: `system/sys-usb/clear-queues/response`
 
 Response payload:
 ```
@@ -571,6 +571,116 @@ Response payload:
 Response fields:
 - `success` (bool): True if the queue has been cleared.
 - `reason` (str): If not success, this field contains the reason of the failure.
+
+---------
+
+## Settings
+
+This chapter presents the functions related to the settings management.
+
+### Get the languages list
+
+*Queries the languages list defined in the [topology](Topology.md)*.
+
+Topic : `system/settings/languages`
+
+Request topic : `system/settings/languages/request`
+
+Request payload: `{}`
+
+Response topic: `system/settings/languages/response`
+
+Response payload:
+```
+{
+    "languages": [ "en", "fr" ]
+}
+```
+
+Response fields:
+- `languages` (list): The list of languages in ISO2 format
+
+---------
+
+### Get the default language
+
+*Queries the default language defined in the [topology](Topology.md)*.
+
+Topic : `system/settings/languages/default`
+
+Request topic : `system/settings/languages/default/request`
+
+Request payload: `{}`
+
+Response topic: `system/settings/languages/default/response`
+
+Response payload:
+```
+{
+    "language": "en"
+}
+```
+
+Response fields:
+- `language` (str): The ISO2 code of the default language
+
+---------
+
+### Get the current language
+
+*Queries the current language of the system*.
+
+Topic : `system/settings/languages/current`
+
+Request topic : `system/settings/languages/current/request`
+
+Request payload: `{}`
+
+Response topic: `system/settings/languages/current/response`
+
+Response payload:
+```
+{
+    "language": "en"
+}
+```
+
+Response fields:
+- `language` (str): The ISO2 code of the current language
+
+---------
+
+### Set the current language
+
+*Defines the current language of the system*.
+
+Topic : `system/settings/languages/set`
+
+Request topic : `system/settings/languages/set/request`
+
+Request payload: 
+```
+{
+    "language": "en"
+}
+```
+
+Request fields:
+- `language` (str): The ISO2 code of the current language to set
+
+Response topic: `system/settings/languages/set/response`
+
+Response payload:
+```
+{
+    "language": "en"
+}
+```
+
+Response fields:
+- `language` (str): The ISO2 code of the current language effectively set
+
+---------
 
 ## Notifications
  
@@ -651,7 +761,23 @@ Payload:
 ```
 
 ---------
- 
+
+### A setting has been changed
+
+*A setting has been changed*
+
+Topic: `system/settings/changed`
+
+Payload: 
+```
+{
+    "key": "<the setting name>",
+    "value": "<the setting value>"
+}
+```
+
+---------
+
 ## Debugging
 
 This chapiter gives details about the debugging facilities.
