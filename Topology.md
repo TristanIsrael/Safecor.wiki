@@ -23,17 +23,14 @@ This is a typical `topology.json`:
     "pci": {
         "blacklist": [ "00:0d.0" ]
     }
-    "gui": {
-        "use": 1,
-        "app-package": "app-gui",
-        "memory": 1000,
-        "screen": {
-            "rotation": 0
-        }
+    "screen": {
+        "enabled": 1,        
+        "rotation": 0,
+        "default_gui": "myapp-gui"
     },    
     "vcpu": {
         "groups": {
-            "sys-gui": 0.2,
+            "gui": 0.2,
             "my_group": 0.8
         }
     },
@@ -51,6 +48,13 @@ This is a typical `topology.json`:
                 "package": "myapp-function2",
                 "memory": 4096,
                 "vcpu_group": "my_group"
+            },
+            {
+                "name": "myapp-gui",
+                "has_gui": 1,
+                "package": "app-gui",
+                "memory": 1000,
+                "vcpu_group": "gui"
             }
         ]
     },
@@ -82,10 +86,9 @@ The `gui` section defines the settings for the Graphical User Interface.
 
 | Key | Type | Description |
 |--|--|--|
-| use | int | Set to 1 if the Domain `sys-gui` should be setup and used, else 0. `sys-usb` should be used when the product comes with a GUI. |
-| memory | int | Defines the memory, in MB, which should be allocated to `sys-gui` to run the GUI application. |
-| app-package | string | When `sys-gui` starts, it must install a package (APK) which provides the GUI application and its dependencies. |
-| screen.rotation | int | Defines the rotation of the screen if needed, for example on a tablet. Accepted valued are: 0, 90, 180 or 270. |
+| use | int | Set to 1 if any Domain should provide graphical content. |
+| rotation | int | Defines the rotation of the screen if needed, for example on a tablet. Accepted valued are: 0, 90, 180 or 270. |
+| default_gui | int | Defines the graphical Domain that has the focus on boot. It will receive the inputs exclusively. |
 
 ### `business`
 
@@ -98,6 +101,7 @@ The `business` section defines the settings for the business components of the s
 | domains.<entry>.package | string | Defines the package (APK) which will be installed in the Domain. |
 | domains.<entry>.memory | int | Defines the memory, in MB, which whould be allocated to the Domain. |
 | domains.<entry>.temp_disk | int | If defined, a disk will be created with size in `MB` and mounted in the Domain on `/tmp` |
+| domains.<entry>.has_gui | int | If defined, the Domain will produce graphical content. `gui.use` should also be enabled in this case.  |
 
 ### `product`
 
