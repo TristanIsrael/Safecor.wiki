@@ -30,7 +30,7 @@ NOTE: A disk may contain multiple partition. Each one will be considered as a di
  
 --------
 
-### List files of a disk
+### List the files of a disk
  
 *Requests the list of files contained in a disk.*
  
@@ -41,14 +41,16 @@ Request payload :
 {
     "disk": "disk1",
     "recursive": false,
-    "from_dir": ""
+    "from_dir": "",
+    "name_filter": []
 }
 ```
  
 Request fields:
 - `disk` (str): The name of the disk this request relates to.
 - `recursive` (bool): if *true*, the listing will be done on every subdirectory in the tree, starting from *from_dir*. **Default is *false*.**.
-- `from_dir`(str): if set, the files list will contain only the files of this directory, and subdirectories if *recursive* is set. **Default is ""**.
+- `from_dir` (str): if set, the files list will contain only the files of this directory, and subdirectories if *recursive* is set. **Default is ""**.
+- `name_filter` (list): if set, the files will be filtered by their extension. Example: `".zip"`.
  
 Response topic: `system/disks/list_files/response`
 
