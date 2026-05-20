@@ -300,13 +300,14 @@ Request topic: `system/workflow/restart_domain/request`
 Request payload:
 ```
 {
-    "domain_name": "my_domain
+    "domain_name": "my_domain,
+    "forced": False
 }
 ```
 
 Request fields:
 - `domain_name` (str): The name of the Domain to restart. It must match an existing Domain like `sys-usb`, `sys-gui`, or a Domain defined in the `topology.json` file.
- 
+- `forced` (bool): If true, the restart of the Domain will be forced in the Dom0, otherwise the Domain will restart itself.
 
 Response topic: `system/workflow/restart_domain/response`
 
