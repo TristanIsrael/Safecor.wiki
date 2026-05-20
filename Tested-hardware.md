@@ -10,8 +10,9 @@ This page describes tested hardware configurations.
 | Laptop | Dell | VOSTRO V131 | Intel Celeron ULV 847 (2) | Intel HD Graphics 3000 | Yes | No | No | UEFI | ★☆☆☆☆ (2) |
 | Desktop | Dell | Optiplex 3020 | Intel Core i3-4150 (2) | Intel HD Graphics 4400 | Yes | No | Yes | BIOS | ★☆☆☆☆ (2) |
 | Tablet | Durabook | [R8](#durabook-r8) | Intel Core i5 1230U (12) | i915 | Yes | Yes | Yes | UEFI | ★★★★★ |
-| Laptop | HP | [ZBook 15 G3](#hp-zbook-15-g3) | Intel Core i5-6440HQ (4) | Intel HD Graphics 530 | Yes | Yes | Yes | UEFI | ★★★★★ |
-| Desktop | HP | Compaq 6300 Pro MT | Intel Core i5-3470 (4) | Intel HD Graphics 2500 | Yes | Yes | Yes | | ★★★★★ (3) |
+| Laptop | HP | [ZBook 15 G3](#hp-zbook-15-g3) | Intel Core i5-6440HQ | Intel HD Graphics 530 | Yes | Yes | Yes | UEFI | ★★★★★ |
+| Laptop | Panasonic | [FS-G1](#hp-zbook-15-g3) | Intel Core i5-5300 | Intel HD Graphics 5500 | Yes | Yes | Yes | UEFI | ★★★★★ |
+| Desktop | HP | Compaq 6300 Pro MT | Intel Core i5-3470 (4) | Intel HD Graphics 2500 | Yes | Yes | Yes | | ★★★★★ |
 | Tablet | GETAC | T800 G2 | Atom x7-Z8750 (4) | Intel HD Graphics | Yes | Yes | Yes | UEFI | ★★★★★ (3) |
 | Tablet | GETAC | UX10 G2 | Core i5-10210U vPro (12) | Intel UHD Graphics | Yes | Yes | Yes | UEFI | ★★★★★ (3) |
 | Phone | Fairphone | Fairphone 5 | Qualcomm QCM6490 (8) | Adreno 543L | No | No | No | Android | ☆☆☆☆☆ |

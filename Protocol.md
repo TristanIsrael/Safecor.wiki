@@ -414,7 +414,47 @@ Payload:
 Fields:
 - `disk` (str): The disk on which the log file must be created.
 -  `filename` (str): The complete file path of the log file.
+
+## Monitoring
+
+This chapiter presents the functions related to the monitoring of the system or the Domains.
+
+### Start and stop the monitoring
+
+*Starts the monitoring on one or more Domains*.
  
+Request topic : `system/monitoring/request`
+
+Request payload: 
+```
+{
+    "operation": "<start | stop>",
+    "target": "all",
+    "delay": 60
+}
+```
+
+Response fields:
+- `operation` (str): `start` or `stop` the monitoring on the target(s).
+- `target` (str): `all` to monitor all the Domains including Dom0, or a list of Domain names separated with a comma.
+- `delay` (int): The delay between two notifications in seconds.
+
+Response topic: `system/monitoring/response`
+
+Response payload:
+```
+{
+    "domain": "<domain name>",
+    "operation": "<start | stop>",    
+    "accepted": "<true | false>"
+}
+```
+
+Response fields:
+- `domain` (str): the name of the Domain that acknowledges the request.
+- `operation` (str): `start` or `stop` indicates the operation requested on the Domain.
+- `accepted` (bool): `true` if the operation has been accepted by the Domain.
+
 ## Miscellaneous
  
 This chapter presents miscellaneous functions of the system.
