@@ -30,7 +30,7 @@ NOTE: A disk may contain multiple partition. Each one will be considered as a di
  
 --------
 
-### List the files of a disk
+### List files of a disk
  
 *Requests the list of files contained in a disk.*
  
@@ -722,6 +722,34 @@ Response payload:
 
 Response fields:
 - `language` (str): The ISO2 code of the current language effectively set
+
+---------
+
+## Graphical User Interface
+ 
+This chapter presents the functions related to graphical interface management.
+ 
+### Switch to another graphical interface
+ 
+*Change the currently visible Domain*.
+ 
+Request topic : `system/gui/switch/request`
+
+Request payload: `{ "domain_name": "<domain name>" }`
+
+Response topic: `system/gui/switch/response`
+
+Response payload:
+```
+{
+    "state": "accepted",
+    "reason": ""
+}
+```
+
+Response fields:
+- `state` (str): `accepted` if the switch has been accepted, else `refused`.
+- `domain_name` (str): The reason why the switch has been refused.
 
 ---------
 
