@@ -23,3 +23,6 @@ All rights reserved.
 Products created with Safecor must mention in the documentation and in the splash screen that is is based on Safecor.
 
 A template badge "made with Safecor" is available in the `misc` directory.
+
+![Made with safecor badge](images/Made%20with%20Safecor%20small.png)
+![Built on safecor badge](images/Built%20on%20Safecor%20small.png)
