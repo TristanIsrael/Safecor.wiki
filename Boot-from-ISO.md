@@ -39,7 +39,7 @@ profile_diag() {
 
 ### Splash screen
 
-Safecor's `mkimg` script provides a default splash screen "Built on Safecor". You can provide an additional splash that will be shown later during the boot process. See [Integration](Integration.md#splash-screen) for more details.
+Safecor's `mkimg` script provides a default splash screen "Built on Safecor". You can provide an additional splash that will be shown later during the boot process. See [Integration](Integration#splash-screen) for more details.
 
 ## Create an overlay script
 
@@ -97,4 +97,4 @@ This way, the app will be started as soon as the system has finished booting.
 
 ## App example
 
-An example of an application provided as an ISO is the [Diagnostic app](Diagnostics.md).
+An example of an application provided as an ISO is the [Diagnostic app](Diagnostics).

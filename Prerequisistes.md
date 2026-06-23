@@ -9,4 +9,4 @@ This page gives information about the techical prerequisites for a system based 
 | Memory | A system can be ran on a machine with at least 1 GB or RAM. If a graphical interface and USB devices should be used, the minimum of memory needed is 2 GB. | |
 | Disk | A disk is not mandatory. The system can be started from the network (PXE), a DVD-ROM or an external storage like a USB key. | No |
 
-Have a look at the [diagnotics app](Diagnostics.md) for more information about the technical prerequisites.
+Have a look at the [diagnotics app](Diagnostics) for more information about the technical prerequisites.

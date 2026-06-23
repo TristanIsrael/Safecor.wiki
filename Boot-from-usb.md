@@ -1,1 +1,1 @@
-See [Boot from ISO](Boot-from-ISO.md).
+See [Boot from ISO](Boot-from-ISO).

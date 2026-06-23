@@ -23,7 +23,7 @@ We strongly *encourage* to urbanize the system with this rule in mind : *One fun
 
 The file `topology.json` lets you to define the domains list and the relations between them, in the case you want to establish communication channels between your domains or to send/receive messages or inputs.
 
-See [topology documentation](topology.md) for details about the file format.
+See [topology documentation](Topology) for details about the file format.
 
 ## Create a product
 

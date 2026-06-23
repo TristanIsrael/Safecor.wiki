@@ -12,7 +12,7 @@ In Safecor, the topology definition allows to:
 - rotate the screen,
 - define the CPU allocation to the Domains,
 - declare business Domains, their memory and package to install to,
-- define [configurations](Configuration-management.md) to match specific hardware.
+- define [configurations](Configuration-management) to match specific hardware.
 
 This is a typical `topology.json`:
 ```

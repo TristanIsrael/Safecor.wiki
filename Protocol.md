@@ -623,7 +623,7 @@ This chapter presents the functions related to the settings management.
 
 ### Get the languages list
 
-*Queries the languages list defined in the [topology](Topology.md)*.
+*Queries the languages list defined in the [topology](Topology)*.
 
 Topic : `system/settings/languages`
 
@@ -647,7 +647,7 @@ Response fields:
 
 ### Get the default language
 
-*Queries the default language defined in the [topology](Topology.md)*.
+*Queries the default language defined in the [topology](Topology)*.
 
 Topic : `system/settings/languages/default`
 

@@ -50,7 +50,7 @@ The following example is based on `Safecor Diagnostic app`.
 
 Procedure:
 
-- Prepare an Alpine development machine (see [Development.md](Development.md)).
+- Prepare an Alpine development machine (see [Development](Development)).
 - Provision the public and private keys of the product's repository.
 - Clone `aports` from gitlab : `$ git clone --depth=1 https://gitlab.alpinelinux.org/alpine/aports.git`.
 - Copy the files `genapkovl-diag.sh` and `mkimg.diag.sh` in `aports/scripts`.

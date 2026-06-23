@@ -1,6 +1,6 @@
 This page describes the Safecor core
 
-Safecor is made of different scripts (shell and python) that configure the system to match the [topollogy](Topology.md), and orchestrate the start and the behaviour of the system.
+Safecor is made of different scripts (shell and python) that configure the system to match the [topollogy](Topology), and orchestrate the start and the behaviour of the system.
 
 All the scripts come from the package `safecor-core`.
 
@@ -50,7 +50,7 @@ This section describes the services used in Safecor core.
 | Service | Description |
 |--|--|
 | create-mqtt-tunnels | Creates tunnels for messaging between the Domains and the MQTT broker |
-| debug | Starts the debugging facility if activated explicitely. See [debugging](Debugging.md) |
+| debug | Starts the debugging facility if activated explicitely. See [debugging](Debugging) |
 | libvirtd | The libvirt daemon that acts as a proxy between the core and the XEN hypervisor |
 | mosquitto | MQTT broker for the messaging system |
 | orchestrator | Starts the orchestrator for Safecor Domains. It starts and monitors the Domains. |

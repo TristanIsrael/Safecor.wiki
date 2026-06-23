@@ -13,15 +13,15 @@ The Safecor core offers the following capabilities:
 
 ### Messaging
 
-Messaging is the way to send and receive commands and notifications inside the system in a secure way. The functions of the core are called using the messagging system; It is recommended to use the [API](../../build/html/api.html) to call core functions. Commands and information can be exchanged between the product business Domains using the messaging. The messaging uses a specific [protocol](protocol.md)
+Messaging is the way to send and receive commands and notifications inside the system in a secure way. The functions of the core are called using the messagging system; It is recommended to use the [API](../../build/html/api.html) to call core functions. Commands and information can be exchanged between the product business Domains using the messaging. The messaging uses a specific [protocol](Protocol)
 
 ### Logging
 
-The product can use the embedded [logging](logging.md) system to gather debugging or production information in a log file, which can then be stored on an external device.
+The product can use the embedded [logging](Logging) system to gather debugging or production information in a log file, which can then be stored on an external device.
 
 ### Sensors
 
-The [sensors](sensors.md) of the platform are monitored and their state is notified thru the [messaging](protocol.md) and can be queried in the [API](../../build/html/api.html).
+The [sensors](Sensors) of the platform are monitored and their state is notified thru the [messaging](Protocol) and can be queried in the [API](../../build/html/api.html).
 
 ### External storage
 

@@ -2,14 +2,14 @@ This page describes the boot sequence of a system built upon Safecor.
 
 ## Provisioning
 
-The provisioning of the system is not described here, please look at the page [Provisioning](provisioning.md).
+The provisioning of the system is not described here, please look at the page [Provisioning](Provisioning).
 
 ## Steps
 
 This section describes the steps during the boot of the system.
 
 - The system is powerd on by the user
-- Depending on the [provisioning type](provisioning.md), the local boot loader or the PXE boot loader is executed
+- Depending on the [provisioning type](Provisioning), the local boot loader or the PXE boot loader is executed
 - The XEN kernel is loaded
 - The Linux kernel is loaded
 - The initial ramfs is loaded and `init` is started
@@ -34,7 +34,7 @@ This section describes the steps during the boot of the system.
     - The MQTT broker is started
     - The MQTT tunnels manager is started
 - The Safecor's initialization sequence is started
-  - Depending on the [provisioning type](provisioning.md), Alpine packages may be *downloaded* from the public repository, including Safecor and specific application packages, into the local repository
+  - Depending on the [provisioning type](Provisioning), Alpine packages may be *downloaded* from the public repository, including Safecor and specific application packages, into the local repository
   - The local PGP key is generated
   - The local repository is signed with the new PGP key
   - The Safecor Dom0 daemon is started

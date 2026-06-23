@@ -2,7 +2,7 @@ This page explains how to handle language settings in a Safecor based system.
 
 ## Product definition
 
-The product definition includes a default language setting and a translations list. These values are defined in the [Topology](Topology.md) file in the `product` section. 
+The product definition includes a default language setting and a translations list. These values are defined in the [Topology](Topology) file in the `product` section. 
 
 These are the default values that represent the initial state of a system.
 
@@ -14,7 +14,7 @@ If translations are available to the end user, they can be managed in different 
 
 ### Configuration management
 
-A configuration can be created and encoded in the Topology (see [Configurations](Configuration-management.md)). It is also possible to define the settings 
+A configuration can be created and encoded in the Topology (see [Configurations](Configuration-management)). It is also possible to define the settings 
 in the kernel's command line with the keyword `language`.
 
 For example: `language=fr`. 

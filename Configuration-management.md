@@ -10,7 +10,7 @@ For all these reasons Safecor provides a configuration management system that he
 
 ## Settings hierarchy
 
-Some of the settings can be defined on the kernel's command line (for an ISO image or network boot) or only in the [Topology](Topology.md). The hierarchy rule defines which setting is kept over the others.
+Some of the settings can be defined on the kernel's command line (for an ISO image or network boot) or only in the [Topology](Topology). The hierarchy rule defines which setting is kept over the others.
 
 *When a setting in defined in the Topology **and** on the command line, the **command line** value is kept*
 
@@ -22,7 +22,7 @@ Safecor reads and analyzes the DMI information provided by the firmware of the d
 
 ## Defining a configuration
 
-A configuration is defined in the [topology](Topology.md). 
+A configuration is defined in the [topology](Topology). 
 
 A specific section can be added in a regular topology file:
 ```

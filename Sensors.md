@@ -2,7 +2,7 @@ This page describes the sensor monitoring system.
 
 Most of the sensors are accessible thru USB and sometimes thru PCI. In all the cases the devices are captures in the Domain `sys-usb`.
 
-The monitoring messages and polling requests are achieved with the [messaging](protocol.md) and the [API](../../build/html/_modules/safecor/_api.html).
+The monitoring messages and polling requests are achieved with the [messaging](Protocol) and the [API](../../build/html/_modules/safecor/_api.html).
 
 ## Sensors list
 
