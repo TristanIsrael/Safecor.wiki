@@ -52,7 +52,7 @@ Unless both maintainers' keys and systems' keys are corrupted it si almost impos
 
 The product's packages are signed by its own maintainer and he is responsible of the tracability of its package by providing the public key for the signature verification.
 
-When a system based on Safecor is provisionned, a local repository is created with all the packages needed for the Domains creation (see the page [Architecture](Architecture)). This local repository is signed with a local key-pair randomly generated during the provisioning. The key-pair is unique and the private key is removed at the end of the provisioning process. 
+When a system based on Safecor is provisionned, a local repository is created with all the packages needed for the Domains creation (see the page [Architecture](Architecture)). This local repository is signed with an ephemeral key-pair randomly generated during the provisioning. The key-pair is unique and the private key is removed at the end of the provisioning process. 
 
 The public key is embedded into each Domain configuration virtual cdrom (see [Architecture](Architecture#domain0-architecture)) using an APK overlay file ([`apkovl`](https://wiki.alpinelinux.org/wiki/Alpine_local_backup)).
 
@@ -64,7 +64,7 @@ The local storage is an image file created during the system boot and destroyed 
 
 The image is ciphered before being mounted in the Domain0 and shared with the other Domains including `sys-usb`. This image is considered as dangerous and a potential source of leaks. That is the reason why it can never be reused.
 
-The ciphering process relies on [cryptsetup (LUKS)](https://gitlab.com/cryptsetup/cryptsetup) and a strong encryption key (AES-512 XTS) and is randomly generated during the boot of the system. The image file is destroyed when the system is shutdown. In the case the image file persists on the disk it is destroyed on the next boot.
+The ciphering process relies on [cryptsetup (LUKS)](https://gitlab.com/cryptsetup/cryptsetup) and a strong ephemeral encryption key (AES-512 XTS) and is randomly generated during the boot of the system. The image file is destroyed when the system is shutdown. In the case the image file persists on the disk it is destroyed on the next boot.
 
-Even if the image file was extracted from the system it could not be deciphered because the random key used for ciphering is lost as soon as the file has been ciphered and is never written on the disk.
+Even if the image file was extracted from the system it could not be deciphered because the (ephemeral) random key used for ciphering is lost as soon as the file has been ciphered and is never written on the disk.
 

@@ -66,7 +66,7 @@ There are different use cases related to this feature:
 - The Domain produces data that are too big to remain in the Domain allocated memory.
 - Domains need to exchange files. *Currently there is no direct connection between the Domains for file copy, the only possibility is to use the system's storage. There are plans to add a direct link between Domains and configure it in the [Topology](Topology).*
 
-The local storage is an image file created during the system boot and destroyed during the system shutdown. The image file is ciphered with a strong encryption key randomly created during the boot. The key is not written on the disk neither it remains in memory. After the image disk is created and the cipher facility is initialized, the disk is mounted in the Domain0 and the mount point is shared with the other Domains (see the [User Domain architecture](#user-domain-domu-architecture)).
+The local storage is an image file created during the system boot and destroyed during the system shutdown. The image file is ciphered with a strong ephemeral encryption key randomly created during the boot. The key is not written on the disk neither it remains in memory. After the image disk is created and the cipher facility is initialized, the disk is mounted in the Domain0 and the mount point is shared with the other Domains (see the [User Domain architecture](#user-domain-domu-architecture)).
 
 ### The local Alpine repository
 
