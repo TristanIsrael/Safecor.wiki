@@ -257,13 +257,47 @@ Request payload:
 ```
 
 Request fields:
-- `disk` (str) : The disk the file belongs to.
-- `filepath` (str) : The complete path of the file.
-- `data` (str) : The data to be written in the file.
-- `compressed` (bool) : In case of binary data, they can be compressed using the *GNU zip* algorithm and this field must be *true*. If data are not compressed, this field must be *false*. **Default is false**.
+- `disk` (str): The disk the file belongs to.
+- `filepath` (str): The complete path of the file.
+- `data` (str): The data to be written in the file.
+- `compressed` (bool): In case of binary data, they can be compressed using the *GNU zip* algorithm and this field must be *true*. If data are not compressed, this field must be *false*. **Default is false**.
  
 Response payload: *See New file notification*.
- 
+
+### Request information about a disk
+
+*Request the total, available and used space on a storage*
+
+Request topic: `system/disks/storage_info/request`
+
+Request payload:
+```
+{
+    "disk": "__repository__"    
+}
+```
+
+Request fields:
+- `disk` (str): The disk for which the information are requested
+
+Response topic: `system/disks/storage_info/response`
+
+Response payload:
+```
+{
+    "disk": "__repository__",
+    "free": 1234,
+    "total": 9999,
+    "used": 8765
+}
+```
+
+Response fields:
+- `disk` (str): The disk for which the information are provided
+- `free` (int): The number of bytes free on the storage
+- `total` (int): The number of total bytes of the storage
+- `used` (int): The number of bytes used on the storage
+
 ## Workflow
  
 This chapter presents the functions related to the state of the system.
