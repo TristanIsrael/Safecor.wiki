@@ -52,6 +52,10 @@ This is a typical `topology.json`:
             }
         ]
     },
+    "storage": {
+        "type": "disk",
+        "size": -1
+    },
     "product": {
         "name": "Safecor",
         "splash_bgcolor": "#1ca9f7",
@@ -83,6 +87,15 @@ The `screen` section defines the settings for the monitors.
 | enable | int | Set to 1 if the system includes any GUI. |
 | rotation | int | Defines the rotation of the screen if needed, for example on a tablet. Accepted valued are: 0, 90, 180 or 270. |
 | default_focus | string | Defines the graphical Domain that has the focus on boot. It will receive the inputs exclusively. |
+
+### `storage`
+
+The `storage` section defines the settings for the local storage.
+
+| Key | Type | Description | 
+|--|--|--|
+| type | str | Set it to `disk` to enable the creation of an encrypted storage file on the disk |
+| size | int | The size of the storage in MB. Set it to `-1` to use all available space. |
 
 ### `business`
 
