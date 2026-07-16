@@ -54,6 +54,7 @@ This is a typical `topology.json`:
     },
     "storage": {
         "type": "disk",
+        "index": 1,
         "size": -1
     },
     "product": {
@@ -95,6 +96,7 @@ The `storage` section defines the settings for the local storage.
 | Key | Type | Description | 
 |--|--|--|
 | type | str | Set it to `disk` to enable the creation of an encrypted storage file on the disk |
+| index | int | If the system embeds multiple disks, this is the index of the disk to use for the storage (starting at 1) |
 | size | int | The size of the storage in MB. Set it to `-1` to use all available space. |
 
 ### `business`
