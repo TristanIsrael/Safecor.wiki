@@ -64,6 +64,7 @@ If you to contribute, please look at the documentations:
 - [Development](Development)
 - [Diagnostics](Diagnostics)
 - [Documentation generation](Documentation-generation)
+- [Emulator](Emulator)
 - [Graphical design](Graphical-design)
 - [Hardening](Hardening)
 - [Python API documentation on Github Pages](https://tristanisrael.github.io/Safecor)
