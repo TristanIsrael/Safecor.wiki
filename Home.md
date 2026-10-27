@@ -39,6 +39,7 @@ If you want to use Safecor for your products, please have look at these pages:
 - [Capabilities](Capabilities)
 - [Debugging](Debugging)
 - [Diagnostics](Diagnostics)
+- [Emulator](Emulator)
 - [Integration](Integration)
 - [Logging](Logging)
 - [Packages](Packages)
