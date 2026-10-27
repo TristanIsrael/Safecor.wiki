@@ -22,6 +22,7 @@ The official repository URL is: https://alefbet.net/github/safecor
 | safecor-tests | The functional and non-regression tests application for Safecor |
 | safecor-tests-gui | A GUI for the Safecor tests application |
 | safecor-domu-base | A basic package for business Domains. It should be used to prepare the Domain integration in the system |
+| safecor-debug-tools | A meta-package with debugging tools for a Safecor based system |
 
 ## ISO images
 

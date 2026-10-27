@@ -59,6 +59,18 @@ Once Docker is setup on your system, you have to run the script `setup/docker/cr
 
 At the end of the script execution, you will have a new image named `safecor-dev`. This is the image that will be used for all the tasks, it is prepared with all the necessary tools.
 
+### Versionning
+
+A package version has 3 digits: `Release.Major.Minor`. For example: `1.2.0`.
+
+The packages versioning must follow these rules:
+
+| Digit | Trigger |
+|--|--|
+| Release | This digit is incremented when the package embeds a new release, with major changes on the architecture of the product it embed. |
+| Major | This digit is incremented each time the content of the package is modified. If the digit `Release` is incremented, `Major` is reset to `0`. |
+| Minor | This digit is increment each time and only when the package configuration files are modified (`APKBUILD`, installation scripts, ...) |
+
 ## Miscellaneous
 
 Different aspects of the development and integration of Safecor.

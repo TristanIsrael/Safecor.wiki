@@ -119,3 +119,9 @@ If you want a process to use the storage it will have to be ran with a user that
 You will have to:
 - Make your package depend on `safecor-domu-base`.
 - Create the user in the post-install script and put it in the `safecor` group. The package `safecor-domu-base` already installs the Alpine package `shadow` that contains the necessary tools.
+
+## Security and hardening
+
+The security of the system is provide by design of the core and by configuration of the different services and Linux kernel.
+
+The business Domains are under the responsibility of the product designer. The default `safecor-hardening` package is automatically installed as a dependency of `safecor-domu-base` but the `hardening` script is not started by default. The default hardening should be started by the business domain scripts or replaced by a script specific to the business domain contents.
