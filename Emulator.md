@@ -20,6 +20,7 @@ directory of the main repository.
 | `MosquittoBroker` | A local Mosquitto broker managed for the test. |
 | `FakeInputDevice` | Produces keyboard/mouse events in the XenBus wire format, for input injection without real devices. |
 | `Emulator` | The orchestrator that brings up the broker, the mock core domains (`Dom0` + `sys-usb`) and the fakes. |
+| `run_gui` / `ConsoleController` | The optional graphical **operator console** (`--gui`, PySide6 + QML) that drives a topology-shaped emulator from a window. See [Operator console](#operator-console-graphical). |
 
 ### The fakes
 
@@ -69,6 +70,73 @@ In another terminal, start your product (for example the demo app). Press
 | `--port N` | Broker TCP port (default `1883`, the port hard-coded by the `safecor` client in TCP mode). |
 | `--host NAME` | Broker host (default `localhost`). |
 | `--no-reuse` | Start a dedicated broker instead of reusing one already listening on the port. |
+| `--gui` | Start the graphical operator console instead of the headless core. Requires `--topology` and the optional `gui` extra (PySide6). |
+| `--topology PATH` | Path to a product `topology.json`; shapes the emulated environment (product, screen, languages, business domains, hardware configurations). Required with `--gui`. |
+
+## Operator console (graphical)
+
+Besides the headless core, `safecor-emulator` ships a **graphical operator
+console** (PySide6 + QML) that drives a *topology-shaped* emulator from a
+window. It is the quickest way to exercise the emulated Safecor core and its
+business domains by hand: attach disks, toggle energy, trigger the W2/W4/W5
+workflow commands, and watch the live state and the MQTT / platform logs.
+
+Install the optional `gui` extra (PySide6):
+
+```
+pip install "python/emulator[gui]"
+```
+
+### Launch it
+
+```
+safecor-emulator --gui --topology /path/to/topology.json
+```
+
+`--gui` requires `--topology` (a product `topology.json`), which shapes the
+emulated environment (product name, languages, screen, USB, business domains
+and hardware configurations). The broker options `--port`, `--host` and
+`--no-reuse` are honoured as in headless mode. The headless-only options
+(`--profile`, `--disk`, `--storage`, `--destination`) are **not** used in this
+mode: the environment comes from the topology, and disks are attached from the
+window.
+
+### What the window shows
+
+The window is a two-column layout with an **Interface** switch (EN/FR) in the
+top-right corner that localizes the console itself.
+
+**Left column**
+
+- **Setup** — load a (new) topology file, pick a hardware configuration
+  (`(standard)` plus any named configuration from the topology), and **Start** /
+  **Stop** the emulator.
+- **Control** (scrollable):
+  - **Disks** — list the attached disks (and detach them), or attach one by
+    *id* + *root path* (USB hot-plug).
+  - **Energy** — a battery *level* slider, an *AC plugged* toggle, and
+    **Power off** / **Power on** to simulate a power loss / restore.
+  - **Product language** — set the emulated product's *default* language (this
+    is the product's language, **not** the console's interface language).
+  - **Workflow** — *Restart domain*, **Shutdown (W2)**, **GUI ready (W4)** and
+    **Switch GUI (W5)**.
+  - **Logging** — the platform log *level*, **Save log** to a disk, and record
+    the *actions* journal / *MQTT events* stream to a file (empty path stops).
+  - **Debug** — **Ping** a domain over the broker.
+
+**Right column**
+
+- **State** — a live read-out of the emulated environment: product, languages
+  (and the default), screen (size / rotation / default focus), USB, business
+  domains, energy, broker (port, owned/reused/stopped), connected peers and the
+  restarted domains.
+- **Journals** — a live **Actions** timeline (with **Clear**) plus two tabs:
+  **MQTT events** and **Platform log**.
+
+> **Two kinds of "language".** The **Interface** switch (top-right) changes the
+> language of the console UI (EN/FR). The **Product language** group (Control
+> panel) changes the *emulated product's* default language. They are
+> independent.
 
 ## Use it in tests
 
