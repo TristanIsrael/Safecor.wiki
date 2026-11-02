@@ -35,11 +35,25 @@ The fakes patch the module-level OS touch-points of `safecor._system`:
 
 ## Installation
 
-The emulator is a standard Python package (Python 3.9+). From the root of the
-main repository:
+The emulator depends on the `safecor` library, which is a **local package**
+(`python/lib`, not published to PyPI). From the root of the main repository,
+install it first:
+
+```
+pip install python/lib
+```
+
+Then install the emulator (Python 3.9+):
 
 ```
 pip install python/emulator
+```
+
+The graphical operator console (`--gui`) additionally needs the optional `gui`
+extra (PySide6):
+
+```
+pip install "python/emulator[gui]"
 ```
 
 To run the emulator's own test suite, or to use it as a pytest plugin, install
