@@ -42,7 +42,8 @@ This is a typical `topology.json`:
                 "vcpu_group": "group1",
                 "temp_disk_size": 4096,
                 "swap_size": 4096,
-                "has_gui": 1
+                "has_gui": 1,
+                "direct_mount": { "mode": "rw" }
             },
             {
                 "name": "myapp-function2",
@@ -51,6 +52,9 @@ This is a typical `topology.json`:
                 "vcpu_group": "group1"
             }
         ]
+    },
+    "repository": {
+        "disabled": false
     },
     "storage": {
         "type": "disk",
@@ -105,13 +109,28 @@ The `business` section defines the settings for the business components of the s
 
 | Key | Type | Description |
 |--|--|--|
-| *domains* | *array* | *This sections defines the domains which will be created on startup.* |
+| *domains* | *array* | *This sections defines the domains which will be created on startup.* |
 | domains.<entry>.name | string | Gives a name to the Domain. |
 | domains.<entry>.package | string | Defines the package (APK) which will be installed in the Domain. |
 | domains.<entry>.memory | int | Defines the memory, in MB, which whould be allocated to the Domain. |
 | domains.<entry>.temp_disk | int | If defined, a disk will be created with size in `MB` and mounted in the Domain on `/tmp` |
 | domains.<entry>.swap_size | int | If defined, a swap disk will be created with size in `MB` |
 | domains.<entry>.has_gui | int | If defined, the Domain will produce graphical content. `gui.use` should also be enabled in this case.  |
+| domains.<entry>.direct_mount | object | If defined, the Domain will mount `/media/usb` directly from `sys-usb` via vchan+sshfs. See below. |
+
+The `direct_mount` object:
+
+| Key | Type | Description |
+|--|--|--|
+| mode | string | `"ro"` for read-only access, `"rw"` for read-write. Default is `"rw"`. |
+
+### `repository`
+
+The `repository` section controls the 9p shared repository between Dom0 and the DomUs.
+
+| Key | Type | Description |
+|--|--|--|
+| disabled | bool | If `true`, the 9p repository share is not created and DomUs cannot access `__repository__`. Default is `false`. |
 
 ### `product`
 

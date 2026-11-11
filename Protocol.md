@@ -931,6 +931,70 @@ Response fields:
 - `data` (str): Random data sent for debugging.
 - `sent_at` (float): Timestamp in milliseconds when the request was sent.
 
+## Topology
+
+This chapter describes the topology query functions.
+
+### Get my config
+
+*Requests the topology configuration relevant to the calling Domain. The response includes the domain's `direct_mount` settings, screen parameters, languages, and PCI blacklist.*
+
+Request topic: `system/topology/my_config/request`
+
+Request payload: `{}`
+
+Response topic: `system/topology/my_config/response`
+
+Response payload:
+```
+{
+    "product_name": "Saphir",
+    "use_usb": true,
+    "repository_disabled": false,
+    "domains": [
+        {
+            "name": "sys-usb",
+            "domain_type": 1,
+            "direct_mount": null
+        },
+        {
+            "name": "myapp-gui",
+            "domain_type": 2,
+            "direct_mount": { "mode": "rw" }
+        }
+    ],
+    "screen": {
+        "width": 1920,
+        "height": 1080,
+        "rotation": 0,
+        "enabled": true,
+        "default_focus": "myapp-gui"
+    },
+    "languages": [ "en", "fr" ],
+    "default_language": "en",
+    "pci_blacklist": [ "00:1f.2" ]
+}
+```
+
+Response fields:
+- `product_name` (str): The product name from the topology.
+- `use_usb` (bool): Whether the USB subsystem is enabled.
+- `repository_disabled` (bool): Whether the 9p repository share is disabled.
+- `domains` (list): The list of all domains in the system.
+  - `name` (str): The domain name.
+  - `domain_type` (int): 1 = core, 2 = business.
+  - `direct_mount` (object or null): The direct mount configuration, or null if not enabled.
+    - `mode` (str): `"ro"` for read-only, `"rw"` for read-write.
+- `screen` (object): Screen configuration.
+  - `width` (int): Screen width in pixels.
+  - `height` (int): Screen height in pixels.
+  - `rotation` (int): Screen rotation (0, 90, 180, 270).
+  - `enabled` (bool): Whether the screen is enabled.
+  - `default_focus` (str): The domain name that has the default focus.
+- `languages` (list): The list of supported languages.
+- `default_language` (str): The default language.
+- `pci_blacklist` (list): List of blacklisted PCI bus IDs.
+
 ## Notes
  
 This chapter gives additional information.
