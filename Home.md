@@ -19,6 +19,7 @@ Our goal is: You don't care about the security but you benefit from a high level
 The Safecor project provides different binaries:
 - An [Alpine Linux packages repository](https://alefbet.net/github/safecor) that contains all packages to build and maintain a Safecor-based product.
 - A [**diagnostic app** ISO file](https://alefbet.net/github/safecor/iso/safecor-diag-x86_64.iso) that can be used to create a DVD-ROM or an USB key to verify a machine's compatibility (see also [Tested hardware](Tested-hardware)).
+- An [**edge repository**](Edge) with development packages built from the `version-2` branch.
 
 For developers:
 - A [**functional tests** app ISO file](https://alefbet.net/github/safecor/iso/safecor-tests-x86_64.iso) that can be used to create a DVD-ROM or an USB key to test the compliance of the Safecor system.
@@ -39,6 +40,7 @@ If you want to use Safecor for your products, please have look at these pages:
 - [Capabilities](Capabilities)
 - [Debugging](Debugging)
 - [Diagnostics](Diagnostics)
+- [Edge repository](Edge)
 - [Emulator](Emulator)
 - [Integration](Integration)
 - [Logging](Logging)

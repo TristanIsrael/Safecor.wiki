@@ -4,6 +4,8 @@ This page describes the Alpine packages and ISO images composing Safecor officia
 
 The official repository URL is: https://alefbet.net/github/safecor
 
+An [edge repository](Edge) is also available for development packages: https://alefbet.net/github/safecor/edge
+
 | Package name | Description |
 |--|--|
 | py3-paho-mqtt2 | Paho MQTT official library version 2.1.0 (*currently not available upstream*) |
@@ -27,6 +29,8 @@ The official repository URL is: https://alefbet.net/github/safecor
 ## ISO images
 
 The official repository URL is: https://alefbet.net/github/safecor/iso
+
+Edge ISO images are available at: https://alefbet.net/github/safecor/edge/iso
 
 | File name | Description |
 |--|--|
