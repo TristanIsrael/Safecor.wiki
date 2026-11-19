@@ -6,7 +6,7 @@ The architecture of Safecor is made in respect of the [design rules](Design-rule
 
 ## Overview of the product architecture
 
-![Overview of the product architecture](images/safecor-architecture-overview.png)
+![Overview of the product architecture](images/safecor-architecture-hld.png)
 
 A product is composed of one ore more User Domains (virtual machines) with their own application module. The modules should be designed according to their level of trust. All modules using external data (communicating with USB drives or the network for example) should be considered as not trustable and should be separated from modules that only manipulate commands and user interfaces.
 
@@ -18,7 +18,9 @@ The product built on Safecor cannot modify any of the core components, including
 
 ## Detailed architecture
 
-![Detailed architecture](images/safecor-architecture-detailed.png)
+![Messaging architecture, low level design](images/safecor-architecture-lld-messaging.png)
+
+![SFTP and inputs architecture, low level design](images/safecor-architecture-lld-sftp-inputs.png)
 
 The [protocol break](Security) strategy is applied everywhere in order to reduce the attack surface.
 
@@ -34,11 +36,11 @@ The video display and graphic card are captured by Domain0 but the Domains don't
 
 The Domain0 offers different low-level services to the Domains including virtual disks, inputs and display.
 
-![Architecture of the Domain0](images/safecor-architecture-domain0.png)
+The Domain0 internal services are detailed in the [product architecture overview](images/safecor-architecture-hld.png) (the Dom0 subgraph).
 
 In the Domain0 there are different services:
-- `Mosquitto` is the core component for the messaging.
-- `Safecor MQTT tunnels` is a proxy that filters and copies the messages between the Domains sockets and the Mosquitto sockets.
+- `Mosquitto` is the core component for the messaging. Each Domain runs its **own local Mosquitto broker**: the domain's applications connect to it over a UNIX socket (the broker multiplexes every local client) and a single upstream bridge carries the domain's traffic to the Dom0 broker over the messaging channel.
+- `Safecor vchan tunnels` is the set of `vchan-socket-proxy` servers (started by `create-vchan-tunnels.py`) that bridge each Domain's PV channels (msg, input, tty, sftp) to local UNIX sockets. The `msg` channel server connects directly to the per-domain Mosquitto UNIX listener of the Dom0 broker.
 - `Safecor orchestrator` is the core component for the Domains management. It creates the virtual inputs used by QEMU (keyboard, mouse and touch), creates the XEN configuration files for the Domains, and starts the Domains.
 - `Safecor inputs proxy` is a proxy that filters and copies the inputs data between the Domains and the physical inputs (keyboard, mouse and touch).
 - `Safecor core controller` is the core controller for shared services (monitoring, sensors, ...).
@@ -48,10 +50,9 @@ In the Domain0 there are different services:
 
 Each Domain starts with the following devices:
 - a boot CDROM containing the *vanilla* Alpine Linux image.
-- a config CDROM containing an [*apkovl*](https://wiki.alpinelinux.org/wiki/Alpine_local_backup) file with the Domain configuration (host name, packages to install, ...).
-- a [9p](https://wiki.qemu.org/9p) share with the local Alpine repository.
-- a [9p](https://wiki.qemu.org/9p) share with the [local storage](#the-local-storage).
-- a virtual serial port ([pv channel](https://xenbits.xen.org/docs/unstable/man/xen-pv-channel.7.html)) used for the messaging. 
+- a config disk containing an [*apkovl*](https://wiki.alpinelinux.org/wiki/Alpine_local_backup) file with the Domain configuration (host name, packages to install, ...).
+- a read-only block disk with the local Alpine repository (`packages.squashfs`, mounted on `/mnt/packages`).
+- a [PV channel](https://xenbits.xen.org/docs/unstable/man/xen-pv-channel.7.html) used for the messaging: it carries the upstream bridge of the Domain's [local Mosquitto broker](#domain0-architecture) to the Dom0 broker.
 
 If the Domain has a GUI, the following devices are added:
 - a virtual keyboard
@@ -66,7 +67,7 @@ There are different use cases related to this feature:
 - The Domain produces data that are too big to remain in the Domain allocated memory.
 - Domains need to exchange files. *Currently there is no direct connection between the Domains for file copy, the only possibility is to use the system's storage. There are plans to add a direct link between Domains and configure it in the [Topology](Topology).*
 
-The local storage is an image file created during the system boot and destroyed during the system shutdown. The image file is ciphered with a strong ephemeral encryption key randomly created during the boot. The key is not written on the disk neither it remains in memory. After the image disk is created and the cipher facility is initialized, the disk is mounted in the Domain0 and the mount point is shared with the other Domains (see the [User Domain architecture](#user-domain-domu-architecture)).
+The local storage is an image file created during the system boot and destroyed during the system shutdown. The image file is ciphered with a strong ephemeral encryption key randomly created during the boot. The key is not written on the disk neither it remains in memory. After the image disk is created and the cipher facility is initialized, the disk is mounted in the Domain0. The Domains do not mount it directly: they access the repository files through the MQTT file API served by the core controller and, when enabled, through the [direct USB mount](#sys-usb) (v2).
 
 ### The local Alpine repository
 
@@ -97,6 +98,7 @@ The `sys-usb` Domain provides the following functions via a special data channel
 - reading a file from a USB device
 - writing a file to a USB device
 - mounting a virtual storage file (ISO, vmdk, etc)
+- exposing the USB storage to authorized Domains over a dedicated SFTP channel (v2 direct USB mount, see [Topology](Topology))
 
 ## sys-net
 
@@ -114,9 +116,7 @@ There can be additionnal virtual disks attached to the Domain, depending on its 
 - A swap disk that can be used to improve the Domain's performance with a better memory page management. The swap disk consists in an image file that is created in the Domain0 just before the Domain start. The image is attached to the Domain and automatically mounted (the package `safecor-domu-base` has to be installed). When the Domain is detroyed, the image file is automatically detroyed.
 - A temporary disk that can be used to allocate more temporary disk space (mounted on `/tmp`) for application that need it. Temporary disk is used by many applications to create temporary files that are removed at the end of the process. The temporary disk avoids these temporary files to saturate the Domain's memory.
 
-Also there are shared that are automatically attached and mounted in the Domain:
-- [The local storage](#the-local-storage) is mounted on `/mnt/storage`.
-- The Alpine packages local repository is mounted on `/mnt/packages`.
+Also the Alpine packages local repository is automatically attached and mounted in the Domain on `/mnt/packages` (read-only `packages.squashfs` block disk).
 
 ## Virtual Machines (Domains)
 
