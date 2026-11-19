@@ -44,6 +44,7 @@ If you want to use Safecor for your products, please have look at these pages:
 - [Emulator](Emulator)
 - [Integration](Integration)
 - [Logging](Logging)
+- [Migration v1 to v2](Migration-v1-v2)
 - [Packages](Packages)
 - [Prerequisites](Prerequisites)
 - [Protocol](Protocol)
