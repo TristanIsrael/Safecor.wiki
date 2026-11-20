@@ -8,13 +8,13 @@ This page gives details about the graphical design of the project.
 
 | Color | Hex |
 |--|--|
-| Heavy blue | #0b1f4d |
-| Medium blue | #1f5e97 |
-| Light blue | #3399d9 |
-| Headings text | #001c6c |
-| Error | #9C0D38 |
-| Yellow | #E0CA3C |
-| White | #fdfdfd |
+| Heavy blue | $\colorbox{#0b1f4d}{\color{#ccc}\text{\#0b1f4d}}$ |
+| Medium blue | $\colorbox{#1f5e97}{\color{#ccc}\text{\#1f5e97}}$ |
+| Light blue | $\colorbox{#3399d9}{\color{#ccc}\text{\#3399d9}}$ |
+| Headings text | $\colorbox{#001c6c}{\color{#ccc}\text{\#001c6c}}$ |
+| Error | $\colorbox{#9C0D38}{\color{#ccc}\text{\#9C0D38}}$ |
+| Yellow | $\colorbox{#E0CA3C}{\color{#333333}\text{\#E0CA3C}}$ |
+| White | $\colorbox{#fdfdfd}{\color{#333333}\text{\#fdfdfd}}$ |
 
 ## Badges
 
