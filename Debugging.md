@@ -32,11 +32,16 @@ After opening a serial connection a login prompt is opened.
 
 ## MQTT console
 
-After logging in the system, the MQTT broker can be queried using the command `mosquitto_sub` and connect it on the local MQTT socket located at `/vr/run/mqtt_msg_local.sock`.
+After logging in the system, the MQTT broker can be queried using the command `mosquitto_sub`.
 
-For example:
+**On the Dom0**, the broker listens on the UNIX socket `/tmp/mqtt-dom0.sock`, and on one socket per Domain named after it (`/tmp/mqtt-<domain>.sock`). For example:
 ```
-$ mosquitto_sub --unix /var/run/mqtt_msg_local.sock -t '#' --pretty -v
+$ mosquitto_sub --unix /tmp/mqtt-dom0.sock -t '#' --pretty -v
+```
+
+**In a Domain**, the local broker (see [Architecture](Architecture#domain0-architecture)) listens on the UNIX socket `/var/run/safecor/mqtt.sock`:
+```
+$ mosquitto_sub --unix /var/run/safecor/mqtt.sock -t '#' --pretty -v
 ```
 
 ## Debug messages

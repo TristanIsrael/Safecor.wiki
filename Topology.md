@@ -12,6 +12,8 @@ In Safecor, the topology definition allows to:
 - rotate the screen,
 - define the CPU allocation to the Domains,
 - declare business Domains, their memory and package to install to,
+- grant a Domain the [direct USB mount](Migration-v1-v2#usb-storage-the-direct-mount-new-in-v2) (`direct_mount`),
+- disable the local repository (`repository.disabled`),
 - define [configurations](Configuration-management) to match specific hardware.
 
 This is a typical `topology.json`:
@@ -89,8 +91,8 @@ The `screen` section defines the settings for the monitors.
 
 | Key | Type | Description |
 |--|--|--|
-| enable | int | Set to 1 if the system includes any GUI. |
-| rotation | int | Defines the rotation of the screen if needed, for example on a tablet. Accepted valued are: 0, 90, 180 or 270. |
+| enabled | int | Set to 1 if the system includes any GUI. |
+| rotation | int | Defines the rotation of the screen if needed, for example on a tablet. Accepted values are: 0, 90, 180 or 270. |
 | default_focus | string | Defines the graphical Domain that has the focus on boot. It will receive the inputs exclusively. |
 
 ### `storage`
@@ -111,11 +113,11 @@ The `business` section defines the settings for the business components of the s
 |--|--|--|
 | *domains* | *array* | *This sections defines the domains which will be created on startup.* |
 | domains.<entry>.name | string | Gives a name to the Domain. |
-| domains.<entry>.package | string | Defines the package (APK) which will be installed in the Domain. |
+| domains.<entry>.app-package | string | Defines the package (APK) which will be installed in the Domain. |
 | domains.<entry>.memory | int | Defines the memory, in MB, which whould be allocated to the Domain. |
-| domains.<entry>.temp_disk | int | If defined, a disk will be created with size in `MB` and mounted in the Domain on `/tmp` |
+| domains.<entry>.temp_disk_size | int | If defined, a disk will be created with size in `MB` and mounted in the Domain on `/tmp` |
 | domains.<entry>.swap_size | int | If defined, a swap disk will be created with size in `MB` |
-| domains.<entry>.has_gui | int | If defined, the Domain will produce graphical content. `gui.use` should also be enabled in this case.  |
+| domains.<entry>.has_gui | int | If defined, the Domain will produce graphical content. The `screen.enabled` section should also be enabled in this case.  |
 | domains.<entry>.direct_mount | object | If defined, the Domain will mount `/media/usb` directly from `sys-usb` via vchan+sshfs. See below. |
 
 The `direct_mount` object:
@@ -126,11 +128,13 @@ The `direct_mount` object:
 
 ### `repository`
 
-The `repository` section controls the 9p shared repository between Dom0 and the DomUs.
+The `repository` section controls the local storage (the repository, the encrypted image owned by the platform).
 
 | Key | Type | Description |
 |--|--|--|
-| disabled | bool | If `true`, the 9p repository share is not created and DomUs cannot access `__repository__`. Default is `false`. |
+| disabled | bool | If `true`, the repository is not created and the DomUs cannot access `__repository__`. Default is `false`. |
+
+> **Note (v2)**: the repository is **not mounted in the DomUs** (the v1 9p share was removed). The domains access the repository files through the [MQTT file API](Protocol) with the `__repository__` disk name, and, when enabled, through the [direct USB mount](Migration-v1-v2#usb-storage-the-direct-mount-new-in-v2) for the USB storages.
 
 ### `product`
 
