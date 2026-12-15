@@ -205,11 +205,11 @@ When the file is deleted, the notification *deleted_file* will be sent.
 --------
 
 ### Calculate a file fingerprint
- 
-*Calculates the unique fingerprint of a file. The current algorihm is MD5.*
- 
-Request topic: `system/disks/file_footprint/request`
- 
+  
+*Calculates the unique fingerprint of a file. The current algorithm is MD5.*
+  
+Request topic: `system/disks/file_fingerprint/request`
+
 Request payload:
 ```
 {
@@ -217,26 +217,26 @@ Request payload:
     "filepath": "/my/folder/my_file.txt"
 }
 ```
- 
+  
 Request fields:
 - `disk` (str) : The disk the file belongs to.
 - `filepath` (str) : The complete path of the file.
- 
-Response topic: `system/disks/file_footprint/response`
- 
+  
+Response topic: `system/disks/file_fingerprint/response`
+  
 Response payload:
 ```
 {
     "disk": "disk1",
-    "filepath": "/my/folder/my_file.txt,    
-    "footprint": "12cfd565ff54caa12"
+    "filepath": "/my/folder/my_file.txt",
+    "fingerprint": "12cfd565ff54caa12"
 }  
 ```
- 
+  
 Response fields:
 - `disk` (str) : The disk the file belongs to.
 - `filepath` (str) : The complete path of the file.
-- `footprint` (str) : The footprint of the file as an MD5 hash.
+- `fingerprint` (str) : The fingerprint of the file as an MD5 hash.
  
 --------
 
@@ -529,7 +529,13 @@ Response fields:
 - `state` (int): The state of the component. See :class:`EtatComposant`.
 - `version` (str): The version of the component.
 - `description` (str): A long description of the component, for example the aggregated information of the embedded softwares.
- 
+
+The core components published by the platform (in addition to the product's own components):
+
+| Component | Domain | States | Description |
+|--|--|--|--|
+| `safecor_direct_mount` | `sys-usb` | `STARTING`, `READY`, `OFF` | The direct USB mount (v2). `READY` means the SFTP channels are up and the authorized domains can mount `/media/usb`. Products using the [direct mount](Migration-v1-v2#usb-storage-the-direct-mount-new-in-v2) must react to this state instead of polling. |
+
 --------
 
 ### Get the energy state
@@ -930,6 +936,75 @@ Response fields:
 - `source` (str): The domain of the querying domain. The queried domain will respond to this domain.
 - `data` (str): Random data sent for debugging.
 - `sent_at` (float): Timestamp in milliseconds when the request was sent.
+
+## Topology
+
+This chapter describes the topology query functions.
+
+### Get my config
+
+*Requests the topology configuration relevant to the calling Domain. The response includes the domain's `direct_mount` settings, screen parameters, languages, and PCI blacklist. It is a one-shot query: the requester sends the request and subscribes to the response topic.*
+
+Request topic: `system/topology/my_config/request`
+
+Request payload: `{}` or `{ "domain_name": "<domain name>" }`
+
+Request fields:
+- `domain_name` (str, optional): If set, the response is filtered to the given domain only (the `domains` list contains only that domain's entry). The `direct_mount_domains` list is **never** filtered: it always contains every domain that has `direct_mount` enabled.
+
+Response topic: `system/topology/my_config/response`
+
+Response payload:
+```
+{
+    "product_name": "Saphir",
+    "use_usb": true,
+    "repository_disabled": false,
+    "domains": [
+        {
+            "name": "sys-usb",
+            "domain_type": 1,
+            "direct_mount": null
+        },
+        {
+            "name": "myapp-gui",
+            "domain_type": 2,
+            "direct_mount": { "mode": "rw" }
+        }
+    ],
+    "direct_mount_domains": [ "myapp-gui" ],
+    "screen": {
+        "width": 1920,
+        "height": 1080,
+        "rotation": 0,
+        "enabled": true,
+        "default_focus": "myapp-gui"
+    },
+    "languages": [ "en", "fr" ],
+    "default_language": "en",
+    "pci_blacklist": [ "00:1f.2" ]
+}
+```
+
+Response fields:
+- `product_name` (str): The product name from the topology.
+- `use_usb` (bool): Whether the USB subsystem is enabled.
+- `repository_disabled` (bool): Whether the local storage (the repository) is disabled.
+- `domains` (list): The list of domains (all of them, or only the requested one if the request was filtered).
+  - `name` (str): The domain name.
+  - `domain_type` (int): 1 = core, 2 = business.
+  - `direct_mount` (object or null): The direct mount configuration, or null if not enabled.
+    - `mode` (str): `"ro"` for read-only, `"rw"` for read-write.
+- `direct_mount_domains` (list): The names of **all** the domains that have `direct_mount` enabled (never filtered, used by `sys-usb` to open its SFTP channels).
+- `screen` (object): Screen configuration.
+  - `width` (int): Screen width in pixels.
+  - `height` (int): Screen height in pixels.
+  - `rotation` (int): Screen rotation (0, 90, 180, 270).
+  - `enabled` (bool): Whether the screen is enabled.
+  - `default_focus` (str): The domain name that has the default focus.
+- `languages` (list): The list of supported languages.
+- `default_language` (str): The default language.
+- `pci_blacklist` (list): List of blacklisted PCI bus IDs.
 
 ## Notes
  

@@ -63,7 +63,7 @@ The file `/etc/safecor/constants.sh` defines the default sources :
 
 | Constant | Default value | Description |
 |--|--|--|
-| ALPINE_VERSION | `3.20` | Defines the Alpine version to use with the product. The URL of the packages repository depends on this constant|
+| ALPINE_VERSION | derived from `/etc/alpine-release` (for example `3.24`) | The Alpine version of the system. Since v2 it is not a fixed constant: it is read from the Dom0's `/etc/alpine-release` at boot, and the URLs of the packages repositories are built from it. |
 | Safecor_PUBLIC_REPOSITORY | `https://alefbet.net/github/safecor` | Defines the place where the Safecor packages are stored. Can be a local server. |
 | ALPINE_PUBLIC_ROOT | `http://dl-cdn.alpinelinux.org/alpine` | Defines the URL of the official Alpine mirror used to download Alpine packages |
 

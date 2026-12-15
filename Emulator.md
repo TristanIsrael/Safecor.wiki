@@ -199,3 +199,14 @@ The emulated Safecor core is made of three parts started together by the
 
 Several emulators can share the same broker: each instance uses a unique client
 id suffix so the peers never clash.
+
+## Limitations
+
+- The **direct USB mount is not emulated**: the emulator does not emulate the SFTP
+  vchan channel, the `safecor_direct_mount` component, or the `my_config` query.
+  A product that uses `direct_mount` in its topology cannot be emulated
+  end-to-end — its `DirectMountManager` will not reach the `READY` state and the
+  `/media/usb` mount point will not appear. Test that feature on real hardware.
+- The emulated core covers the `Dom0` and `sys-usb` command surface; the GUI
+  (Xorg, virtual displays) and the hardware-specific parts (vCPU groups, PCI
+  passthrough, energy sources) are faked or simplified.
